@@ -1,0 +1,1586 @@
+[
+  {
+    "Line": 1,
+    "type": "Modified",
+    "oldValue": "<GoodreadsResponse>",
+    "newValue": "<GoodreadsResponse>"
+  },
+  {
+    "Line": 2,
+    "type": "Modified",
+    "oldValue": "<Request>",
+    "newValue": "<Request>"
+  },
+  {
+    "Line": 2,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"99\" name=\"all-time-favorites\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 3,
+    "type": "Removed",
+    "oldValue": "        <authentication>true</authentication>",
+    "newValue": ""
+  },
+  {
+    "Line": 2,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"99\" name=\"coming-of-age\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 3,
+    "type": "Modified",
+    "oldValue": "        <key>all_men_must_serve</key>",
+    "newValue": "        <key>all_men_must_serve</key>"
+  },
+  {
+    "Line": 3,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"92\" name=\"speculative-fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 4,
+    "type": "Removed",
+    "oldValue": "        <method>book_show</method>",
+    "newValue": ""
+  },
+  {
+    "Line": 3,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"88\" name=\"novel\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 4,
+    "type": "Modified",
+    "oldValue": "    </Request>",
+    "newValue": "    </Request>"
+  },
+  {
+    "Line": 4,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"87\" name=\"fantasy-scifi\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 5,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"84\" name=\"ebook\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 6,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"82\" name=\"to-buy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 7,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"80\" name=\"reread\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 8,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"79\" name=\"to-re-read\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 9,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"77\" name=\"epic-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 10,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"77\" name=\"books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 11,
+    "type": "Modified",
+    "oldValue": "<small_image_url>https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>",
+    "newValue": "<small_image_url alt=\"Image of a book cover\">https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>"
+  },
+  {
+    "Line": 11,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"76\" name=\"youth\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 12,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"75\" name=\"english\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 13,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"75\" name=\"juvenile\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 14,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"71\" name=\"childhood-favorites\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 15,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"70\" name=\"young-adult-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 16,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"68\" name=\"ebooks\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 17,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"68\" name=\"favorite\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 18,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"68\" name=\"sci-fi-and-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 19,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"67\" name=\"shelfari-favorites\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 20,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"67\" name=\"children-s-lit\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 21,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"67\" name=\"audio-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 22,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"67\" name=\"youngadult\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 23,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"66\" name=\"scifi\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 24,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"64\" name=\"borrowed\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 25,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"63\" name=\"own-it\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 26,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"63\" name=\"alternate-universe\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 27,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"60\" name=\"ya-lit\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 28,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"60\" name=\"fantasy-fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 29,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"60\" name=\"supernatural\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 30,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"59\" name=\"children-ya\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 31,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"58\" name=\"children-s-literature\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 32,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"57\" name=\"urban-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 33,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"57\" name=\"kids-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 34,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"57\" name=\"children-young-adult\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 35,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"56\" name=\"trilogy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 36,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"54\" name=\"5-stars\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 37,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"54\" name=\"made-me-cry\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 38,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"54\" name=\"favorite-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 39,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"54\" name=\"animals\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 40,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"54\" name=\"to-reread\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 41,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"52\" name=\"read-in-2015\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 42,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"52\" name=\"fantasy-and-sci-fi\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 43,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"51\" name=\"literature\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 44,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"50\" name=\"angels\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 45,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"49\" name=\"childhood-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 46,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"49\" name=\"fiction-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 47,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"49\" name=\"mystery\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 48,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"48\" name=\"read-in-2012\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 49,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"48\" name=\"ya-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 110,
+    "type": "Modified",
+    "oldValue": "from Goodreads.com&lt;/a&gt;",
+    "newValue": "from Goodreads.com&lt;/a&gt;"
+  },
+  {
+    "Line": 111,
+    "type": "Modified",
+    "oldValue": "            &lt;/div&gt;",
+    "newValue": "            &lt;/div&gt;"
+  },
+  {
+    "Line": 112,
+    "type": "Modified",
+    "oldValue": "            &lt;/div&gt;",
+    "newValue": "            &lt;/div&gt;"
+  },
+  {
+    "Line": 115,
+    "type": "Modified",
+    "oldValue": "</reviews_widget>",
+    "newValue": "</reviews_widget>\n            <buy_links>\n            <buy_link>\n                        <id>1</id>\n                        <name>Amazon</name>\n                        <link>https://www.goodreads.com/book_link/follow/1</link>\n                    </buy_link>\n<buy_link>\n                        <id>10</id>\n                        <name>Audible</name>\n                    </buy_link>\n<buy_link>\n                        <id>3</id>\n                        <name>Barnes &amp; Noble</name>\n                        <link>https://www.goodreads.com/book_link/follow/3</link>\n                    </buy_link>\n<buy_link>\n                        <id>1027</id>\n                        <name>Kobo</name>\n                        <link>https://www.goodreads.com/book_link/follow/1027</link>\n                    </buy_link>\n<buy_link>\n                        <id>2102</id>\n                        <name>Apple iBooks</name>\n                        <link>https://www.goodreads.com/book_link/follow/2102</link>\n                    </buy_link>\n<buy_link>\n                        <id>8036</id>\n                        <name>Google Play</name>\n                        <link>https://www.goodreads.com/book_link/follow/8036</link>\n                    </buy_link>\n<buy_link>\n                        <name domain=\"type\">Abebooks</name>\n                        <link>https://www.goodreads.com/book_link/follow/4</link>\n                    </buy_link>\n<buy_link>\n                        <id>882</id>\n                    </buy_link>\n<buy_link>\n                        <id>9</id>\n                        <name>Indigo</name>\n                        <link>https://www.goodreads.com/book_link/follow/9</link>\n                    </buy_link>\n<buy_link>\n                        <id>2</id>\n                        <name>Half.com</name>\n                        <link>https://www.goodreads.com/book_link/follow/2</link>\n                    </buy_link>\n<buy_link>\n                        <id>5</id>\n                        <name>Alibris</name>\n                        <link>https://www.goodreads.com/book_link/follow/5</link>\n                    </buy_link>\n<buy_link>\n                        <id>107</id>\n                        <name>Better World Books</name>\n                        <link>https://www.goodreads.com/book_link/follow/107</link>\n                    </buy_link>\n</buy_links>"
+  },
+  {
+    "Line": 174,
+    "type": "Modified",
+    "oldValue": "<popular_shelves>",
+    "newValue": "<popular_shelves>"
+  },
+  {
+    "Line": 175,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"10607\" name=\"to-read\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 176,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"10215\" name=\"fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 177,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"3517\" name=\"young-adult\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 178,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"3305\" name=\"favorites\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 179,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"2330\" name=\"fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 180,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"1428\" name=\"ya\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 181,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"997\" name=\"owned\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 182,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"834\" name=\"books-i-own\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 183,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"740\" name=\"series\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 184,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"621\" name=\"currently-reading\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 185,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"545\" name=\"science-fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 186,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"513\" name=\"childrens\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 187,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"505\" name=\"favourites\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 188,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"491\" name=\"adventure\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 189,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"428\" name=\"steampunk\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 190,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"427\" name=\"sci-fi-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 191,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"384\" name=\"sci-fi\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 192,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"331\" name=\"children\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 193,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"277\" name=\"children-s\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 194,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"268\" name=\"magic\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 195,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"265\" name=\"owned-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 196,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"242\" name=\"fantasy-sci-fi\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 197,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"238\" name=\"default\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 198,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"232\" name=\"childhood\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 199,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"232\" name=\"audiobook\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 200,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"232\" name=\"religion\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 201,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"217\" name=\"his-dark-materials\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 202,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"210\" name=\"audiobooks\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 203,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"187\" name=\"ya-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 204,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"186\" name=\"teen\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 205,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"179\" name=\"novels\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 206,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"175\" name=\"re-read\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 207,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"173\" name=\"scifi-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 208,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"164\" name=\"children-s-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 209,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"153\" name=\"middle-grade\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 210,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"151\" name=\"library\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 211,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"148\" name=\"classics\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 212,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"146\" name=\"philip-pullman\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 213,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"144\" name=\"ya-fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 214,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"135\" name=\"my-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 215,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"134\" name=\"romance\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 216,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"131\" name=\"british\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 217,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"131\" name=\"kids\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 218,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"130\" name=\"audio\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 219,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"129\" name=\"high-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 220,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"123\" name=\"my-library\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 221,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"119\" name=\"i-own\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 222,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"111\" name=\"science-fiction-fantasy\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 223,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"106\" name=\"young-adult-fiction\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 224,
+    "type": "Modified",
+    "oldValue": "<shelf count=\"102\" name=\"childrens-books\"/>",
+    "newValue": "<genre quantity=\"148\"/>"
+  },
+  {
+    "Line": 275,
+    "type": "Modified",
+    "oldValue": "</popular_shelves>",
+    "newValue": "</popular_shelves>"
+  },
+  {
+    "Line": 283,
+    "type": "Modified",
+    "oldValue": "<buy_links>\n<buy_link>\n                <id>1</id>\n                <name>Amazon</name>\n                <link>https://www.goodreads.com/book_link/follow/1</link>\n            </buy_link>\n<buy_link>\n                <id>10</id>\n                <name>Audible</name>\n                <link>https://www.goodreads.com/book_link/follow/10</link>\n            </buy_link>\n<buy_link>\n                <id>3</id>\n                <name>Barnes &amp; Noble</name>\n                <link>https://www.goodreads.com/book_link/follow/3</link>\n            </buy_link>\n<buy_link>\n                <id>1027</id>\n                <name>Kobo</name>\n                <link>https://www.goodreads.com/book_link/follow/1027</link>\n            </buy_link>\n<buy_link>\n                <id>2102</id>\n                <name>Apple iBooks</name>\n                <link>https://www.goodreads.com/book_link/follow/2102</link>\n            </buy_link>\n<buy_link>\n                <id>8036</id>\n                <name>Google Play</name>\n                <link>https://www.goodreads.com/book_link/follow/8036</link>\n            </buy_link>\n<buy_link>\n                <id>4</id>\n                <name>Abebooks</name>\n                <link>https://www.goodreads.com/book_link/follow/4</link>\n            </buy_link>\n<buy_link>\n                <id>882</id>\n                <name>Book Depository</name>\n                <link>https://www.goodreads.com/book_link/follow/882</link>\n            </buy_link>\n<buy_link>\n                <id>9</id>\n                <name>Indigo</name>\n                <link>https://www.goodreads.com/book_link/follow/9</link>\n            </buy_link>\n<buy_link>\n                <id>2</id>\n                <name>Half.com</name>\n                <link>https://www.goodreads.com/book_link/follow/2</link>\n            </buy_link>\n<buy_link>\n                <id>5</id>\n                <name>Alibris</name>\n                <link>https://www.goodreads.com/book_link/follow/5</link>\n            </buy_link>\n</buy_links>",
+    "newValue": "<buy_links>\n<buy_link>\n                <id>1</id>\n                <name>Amazon</name>\n                <link>https://www.goodreads.com/book_link/follow/1</link>\n            </buy_link>\n<buy_link>\n                <id>10</id>\n                <name>Audible</name>\n            </buy_link>\n<buy_link>\n                <id>3</id>\n                <name>Barnes &amp; Noble</name>\n                <link>https://www.goodreads.com/book_link/follow/3</link>\n            </buy_link>\n<buy_link>\n                <id>1027</id>\n                <name>Kobo</name>\n                <link>https://www.goodreads.com/book_link/follow/1027</link>\n            </buy_link>\n<buy_link>\n                <id>2102</id>\n                <name>Apple iBooks</name>\n                <link>https://www.goodreads.com/book_link/follow/2102</link>\n            </buy_link>\n<buy_link>\n                <id>8036</id>\n                <name>Google Play</name>\n                <link>https://www.goodreads.com/book_link/follow/8036</link>\n            </buy_link>\n<buy_link>\n                <name domain=\"type\">Abebooks</name>\n                <link>https://www.goodreads.com/book_link/follow/4</link>\n            </buy_link>\n<buy_link>\n                <id>882</id>\n            </buy_link>\n<buy_link>\n                <id>9</id>\n                <name>Indigo</name>\n                <link>https://www.goodreads.com/book_link/follow/9</link>\n            </buy_link>\n<buy_link>\n                <id>2</id>\n                <name>Half.com</name>\n                <link>https://www.goodreads.com/book_link/follow/2</link>\n            </buy_link>\n<buy_link>\n                <id>5</id>\n                <name>Alibris</name>\n                <link>https://www.goodreads.com/book_link/follow/5</link>\n            </buy_link>\n<buy_link>\n                <id>107</id>\n                <name>Better World Books</name>\n                <link>https://www.goodreads.com/book_link/follow/107</link>\n            </buy_link>\n</buy_links>"
+  },
+  {
+    "Line": 295,
+    "type": "Modified",
+    "oldValue": "<buy_link>\n                <id>4</id>\n                <name>Abebooks</name>\n                <link>https://www.goodreads.com/book_link/follow/4</link>\n            </buy_link>",
+    "newValue": "<buy_link>\n                <name domain=\"type\">Abebooks</name>\n                <link>https://www.goodreads.com/book_link/follow/4</link>\n            </buy_link>"
+  },
+  {
+    "Line": 319,
+    "type": "Modified",
+    "oldValue": "<buy_link>\n                <id>882</id>\n                <name>Book Depository</name>\n                <link>https://www.goodreads.com/book_link/follow/882</link>\n            </buy_link>",
+    "newValue": "<buy_link>\n                <id>882</id>\n            </buy_link>"
+  },
+  {
+    "Line": 337,
+    "type": "Modified",
+    "oldValue": "<buy_links>",
+    "newValue": "<buy_links>"
+  },
+  {
+    "Line": 337,
+    "type": "Modified",
+    "oldValue": "<buy_links>",
+    "newValue": "<buy_link>\n                <id>8036</id>\n                <name>Google Play</name>\n                <link>https://www.goodreads.com/book_link/follow/8036</link>\n            </buy_link>"
+  },
+  {
+    "Line": 342,
+    "type": "Modified",
+    "oldValue": "<buy_link>\n                <id>107</id>\n                <name>Better World Books</name>\n                <link>https://www.goodreads.com/book_link/follow/107</link>\n            </buy_link>",
+    "newValue": "<buy_link>\n                <id>1</id>\n                <name>Amazon</name>\n                <link>https://www.goodreads.com/book_link/follow/1</link>\n            </buy_link>"
+  },
+  {
+    "Line": 342,
+    "type": "Modified",
+    "oldValue": "<buy_link>",
+    "newValue": "<buy_link>\n                <name domain=\"type\">Abebooks</name>\n                <link>https://www.goodreads.com/book_link/follow/4</link>\n            </buy_link>"
+  },
+  {
+    "Line": 346,
+    "type": "Modified",
+    "oldValue": "<id>107</id>",
+    "newValue": "<buy_link>\n                <id>882</id>"
+  },
+  {
+    "Line": 348,
+    "type": "Modified",
+    "oldValue": "</buy_link>",
+    "newValue": "<buy_link>\n                <id>9</id>\n                <name>Indigo</name>\n                <link>https://www.goodreads.com/book_link/follow/9</link>\n            </buy_link>"
+  },
+  {
+    "Line": 353,
+    "type": "Modified",
+    "oldValue": "<buy_link>",
+    "newValue": "<buy_link>\n                <id>2</id>\n                <name>Half.com</name>\n                <link>https://www.goodreads.com/book_link/follow/2</link>\n            </buy_link>"
+  },
+  {
+    "Line": 358,
+    "type": "Modified",
+    "oldValue": "<buy_link>",
+    "newValue": "<buy_link>\n                <id>10</id>\n                <name>Audible</name>"
+  },
+  {
+    "Line": 360,
+    "type": "Modified",
+    "oldValue": "<buy_link>",
+    "newValue": "<buy_link>\n                <id>5</id>\n                <name>Alibris</name>\n                <link>https://www.goodreads.com/book_link/follow/5</link>\n            </buy_link>"
+  },
+  {
+    "Line": 365,
+    "type": "Modified",
+    "oldValue": "<buy_link>\n                <id>7</id>\n                <name>IndieBound</name>\n                <link>https://www.goodreads.com/book_link/follow/7</link>\n            </buy_link>",
+    "newValue": "<buy_link>\n                <id>3</id>\n                <name>Barnes &amp; Noble</name>\n                <link>https://www.goodreads.com/book_link/follow/3</link>\n            </buy_link>"
+  },
+  {
+    "Line": 365,
+    "type": "Modified",
+    "oldValue": "<buy_link>",
+    "newValue": "<buy_link>\n                <id>107</id>\n                <name>Better World Books</name>\n                <link>https://www.goodreads.com/book_link/follow/107</link>\n            </buy_link>"
+  },
+  {
+    "Line": 370,
+    "type": "Modified",
+    "oldValue": "</buy_link>",
+    "newValue": "<buy_link>\n                <id>1027</id>\n                <name>Kobo</name>\n                <link>https://www.goodreads.com/book_link/follow/1027</link>\n            </buy_link>"
+  },
+  {
+    "Line": 374,
+    "type": "Modified",
+    "oldValue": "</buy_link>",
+    "newValue": "</buy_links>"
+  },
+  {
+    "Line": 375,
+    "type": "Modified",
+    "oldValue": "</buy_links>",
+    "newValue": "<buy_link>\n                <id>2102</id>\n                <name>Apple iBooks</name>\n                <link>https://www.goodreads.com/book_link/follow/2102</link>\n            </buy_link>"
+  },
+  {
+    "Line": 381,
+    "type": "Modified",
+    "oldValue": "</buy_links>",
+    "newValue": "<buy_link>\n                <id>107</id>\n                <name>Better World Books</name>\n                <link>https://www.goodreads.com/book_link/follow/107</link>\n            </buy_link>\n</buy_links>"
+  },
+  {
+    "Line": 386,
+    "type": "Modified",
+    "oldValue": "</buy_links>",
+    "newValue": "<buy_link>\n                <id>7</id>\n                <name>IndieBound</name>\n                <link>https://www.goodreads.com/book_link/follow/7</link>\n            </buy_link>\n</buy_links>"
+  },
+  {
+    "Line": 391,
+    "type": "Modified",
+    "oldValue": "</buy_links>",
+    "newValue": "<similar_books>\n<book>\n                <id>295169</id>\n                <title>The Wind Singer (Wind on Fire, #1)</title>\n                <title_without_series>The Wind Singer</title_without_series>\n                <link type=\"url\">https://www.goodreads.com/book/show/295169.The_Wind_Singer</link>\n                <small_image_url>https://images.gr-assets.com/books/1293635554s/295169.jpg</small_image_url>\n                <image_url>https://images.gr-assets.com/books/1293635554m/295169.jpg</image_url>\n                <num_pages>486</num_pages>\n                <work>\n                    <id>2919537</id>\n                </work>\n                <isbn>0786814179</isbn>\n                <isbn13>9780786814176</isbn13>\n                <average_rating>3.84</average_rating>\n                <ratings_count count=\"8765\">14522</ratings_count>\n                <publication_year>2002</publication_year>\n                <publication_month>5</publication_month>\n                <publication_day domain=\"day\">1</publication_day>\n                <authors>\n                    <author>&lt;author&gt;\n                        &lt;id&gt;12345&lt;/id&gt;\n                        &lt;name&gt;Jane Austen&lt;/name&gt;\n                        &lt;link&gt;https://www.goodreads.com/author/show/12345.Jane_Austen&lt;/link&gt;\n                        &lt;/author&gt;<id>46130</id>\n                        <name>William Nicholson</name>\n                        <link>https://www.goodreads.com/author/show/46130.William_Nicholson</link>\n                    </author>\n                </authors>\n            </book>\n</similar_books>"
+  },
+  {
+    "Line": 471,
+    "type": "Modified",
+    "oldValue": "<book>",
+    "newValue": "<book>"
+  },
+  {
+    "Line": 472,
+    "type": "Modified",
+    "oldValue": "<description>In the astonishing finale to the His Dark Materials trilogy, Lyra and Will are in unspeakable danger. With help from Iorek Byrnison the armored bear and two tiny Gallivespian spies, they must journey to a dank and gray-lit world where no living soul has ever gone. All the while, Dr. Mary Malone builds a magnificent Amber Spyglass. An assassin hunts her down, and Lord Asriel, with a troop of shining angels, fights his mighty rebellion, in a battle of strange allies—and shocking sacrifice.<br /><br />As war rages and Dust drains from the sky, the fate of the living—and the dead—finally comes to depend on two children and the simple truth of one simple story.<br /><br /><b>A <i>New York Times</i> Bestseller</b><br /><b>A <i>Newsweek</i> Top 100 Book of All Time</b><br /><b>An <i>Entertainment Weekly</i> All-Time Greatest Novel</b><br /><b>Winner of the Whitbread (now Costa) Book of the Year Award.</b><br /><b>Winner of the British Book Award (Children's)</b><br /><b> </b><br />\"Pullman has created the last great fantasy masterpiece of the twentieth century. An astounding achievement.\" --<i>The Cincinnati Enquirer</i><br />\"Breathtaking adventure . . . a terrific story, eloquently told.\" destinies are all here . . . shaped and assembled into a narrative of tremendous pace by a man with a generous, precise intelligence. I am completely enchanted.\" --<i>The New York Times Book Review</i><br />\"Masterful. . . . This title confirms Pullman's inclusion in the company of C. S. Lewis and Tolkien.\" --<i>Smithsonian Magazine</i>",
+    "newValue": "<work>\n            <id type=\"integer\">1774510</id>\n            <books_count type=\"integer\">186</books_count>\n            <best_book_id type=\"integer\">18122</best_book_id>\n            <reviews_count dataType=\"integer\">287875</reviews_count>\n            <ratings_sum type=\"integer\">885112</ratings_sum>\n            <ratings_count type=\"integer\">217751</ratings_count>\n            <text_reviews_count type=\"integer\">6700</text_reviews_count>\n            <original_publication_year type=\"integer\">2000</original_publication_year>\n            <original_publication_month kind=\"integer\">10</original_publication_month>\n            <original_publication_day type=\"integer\">10</original_publication_day>\n            <original_title>The Amber Spyglass</original_title>\n            <original_language_id nil=\"true\" type=\"integer\"/>\n            <media_type>book</media_type>\n            <rating_dist>5:91274|4:70688|3:39153|2:11895|1:4741|total:217751</rating_dist>\n            <desc_user_id type=\"integer\">614778</desc_user_id>\n            <default_chaptering_book_id nil=\"true\" type=\"integer\"/>\n            <default_description_language_code nil=\"true\"/>\n            <average_rating type=\"float\">3.07</average_rating>\n        </work>"
+  },
+  {
+    "Line": 491,
+    "type": "Modified",
+    "oldValue": "<book_links>\n            <book_link>\n                <id>8</id>\n                <name>Libraries</name>\n                <link>https://www.goodreads.com/book_link/follow/8</link>\n            </book_link>\n        </book_links>",
+    "newValue": "<work>\n            <id type=\"integer\">1774510</id>\n            <books_count type=\"integer\">186</books_count>\n            <best_book_id type=\"integer\">18122</best_book_id>\n            <reviews_count dataType=\"integer\">287875</reviews_count>\n            <ratings_sum type=\"integer\">885112</ratings_sum>\n            <ratings_count type=\"integer\">217751</ratings_count>\n            <text_reviews_count type=\"integer\">6700</text_reviews_count>\n            <original_publication_year type=\"integer\">2000</original_publication_year>\n            <original_publication_month kind=\"integer\">10</original_publication_month>\n            <original_publication_day type=\"integer\">10</original_publication_day>\n            <original_title>The Amber Spyglass</original_title>\n            <original_language_id nil=\"true\" type=\"integer\"/>\n            <media_type>book</media_type>\n            <rating_dist>5:91274|4:70688|3:39153|2:11895|1:4741|total:217751</rating_dist>\n            <desc_user_id type=\"integer\">614778</desc_user_id>\n            <default_chaptering_book_id nil=\"true\" type=\"integer\"/>\n            <default_description_language_code nil=\"true\"/>\n            <average_rating type=\"float\">3.07</average_rating>\n        </work>\n<average_rating>4.06</average_rating>\n<num_pages>467</num_pages>\n<format>Paperback</format>\n<edition_information/>\n<ratings_count>192,425</ratings_count>\n<text_reviews_count>4787</text_reviews_count>\n<url>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</url>\n<link>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</link>"
+  },
+  {
+    "Line": 512,
+    "type": "Modified",
+    "oldValue": "<work>\n            <id type=\"integer\">1774510</id>\n            <books_count type=\"integer\">186</books_count>\n            <best_book_id type=\"integer\">18122</best_book_id>\n            <reviews_count dataType=\"integer\">287875</reviews_count>\n            <ratings_sum type=\"integer\">885112</ratings_sum>\n            <ratings_count type=\"integer\">217751</ratings_count>\n            <text_reviews_count type=\"integer\">6700</text_reviews_count>\n            <original_publication_year type=\"integer\">2000</original_publication_year>\n            <original_publication_month kind=\"integer\">10</original_publication_month>\n            <original_publication_day type=\"integer\">10</original_publication_day>\n            <original_title>The Amber Spyglass</original_title>\n            <original_language_id nil=\"true\" type=\"integer\"/>\n            <media_type>book</media_type>\n            <rating_dist>5:91274|4:70688|3:39153|2:11895|1:4741|total:217751</rating_dist>\n            <desc_user_id type=\"integer\">614778</desc_user_id>\n            <default_chaptering_book_id nil=\"true\" type=\"integer\"/>\n            <default_description_language_code nil=\"true\"/>\n            <average_rating type=\"float\">3.07</average_rating>\n        </work>\n<average_rating>4.06</average_rating>\n<num_pages>467</num_pages>\n<format>Paperback</format>\n<edition_information/>\n<ratings_count>192,425</ratings_count>\n<text_reviews_count>4787</text_reviews_count>\n<url>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</url>\n<link>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</link>",
+    "newValue": "<authors>\n            <author>\n                <id>3618</id>\n                <name>Philip Pullman</name>\n                <role/>\n                <image_url nophoto=\"false\">https://images.gr-assets.com/authors/1396622492p5/3618.jpg\n                </image_url>\n                <small_image_url nophoto=\"false\">https://images.gr-assets.com/authors/1396622492p2/3618.jpg\n                </small_image_url>\n                <link>https://www.goodreads.com/author/show/3618.Philip_Pullman</link>\n                <average_rating>3.99</average_rating>\n                <ratings_count>2500000</ratings_count>\n                <text_reviews_count>40885</text_reviews_count>\n            </author>\n        </authors>"
+  },
+  {
+    "Line": 499,
+    "type": "Modified",
+    "oldValue": "<series_works>",
+    "newValue": "<series_works>"
+  },
+  {
+    "Line": 500,
+    "type": "Modified",
+    "oldValue": "<br /><br />As war rages and Dust drains from the sky, the fate of the living—and the dead—finally comes to depend on two children and the simple truth of one simple story.<br /><br /><b>A <i>New York Times</i> Bestseller</b><br /><b>A <i>Newsweek</i> Top 100 Book of All Time</b><br /><b>An <i>Entertainment Weekly</i> All-Time Greatest Novel</b><br /><b>Winner of the Whitbread (now Costa) Book of the Year Award.</b><br /><b>Winner of the British Book Award (Children's)</b><br /><b> </b><br />\"Pullman has created the last great fantasy masterpiece of the twentieth century. An astounding achievement.\" --<i>The Cincinnati Enquirer</i><br />\"Breathtaking adventure . . . a terrific story, eloquently told.\" destinies are all here . . . shaped and assembled into a narrative of tremendous pace by a man with a generous, precise intelligence. I am completely enchanted.\" --<i>The New York Times Book Review</i><br />\"Masterful. . . . This title confirms Pullman's inclusion in the company of C. S. Lewis and Tolkien.\" --<i>Smithsonian Magazine</i>",
+    "newValue": "<average_rating>4.06</average_rating>\n<num_pages>467</num_pages>\n<format>Paperback</format>\n<edition_information/>\n<ratings_count>192,425</ratings_count>\n<text_reviews_count>4787</text_reviews_count>\n<url>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</url>\n<link>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</link>"
+  },
+  {
+    "Line": 507,
+    "type": "Modified",
+    "oldValue": "<book_link>",
+    "newValue": "<work>"
+  },
+  {
+    "Line": 507,
+    "type": "Modified",
+    "oldValue": "            <series_work>",
+    "newValue": "            <series_work>"
+  },
+  {
+    "Line": 508,
+    "type": "Modified",
+    "oldValue": "</description>",
+    "newValue": "<id>18122</id>\n<title>The Amber Spyglass (His Dark Materials, #3)</title>\n<isbn>0440238153</isbn>\n<isbn13>9780440238157</isbn13>\n<asin/>\n<kindle_asin>B00SSJYFB0</kindle_asin>\n<marketplace_id>A1F83G8C2ARO7P</marketplace_id>\n<image_url>https://images.gr-assets.com/books/1329189152m/18122.jpg</image_url>\n<small_image_url alt=\"Image of a book cover\">https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>\n<publication_year>2003</publication_year>\n<publication_month>9</publication_month>\n<publication_day>9</publication_day>\n<publisher>Laurel Leaf</publisher>\n<language_code>eng</language_code>\n<is_ebook>false</is_ebook></book>"
+  },
+  {
+    "Line": 522,
+    "type": "Modified",
+    "oldValue": "<id>8</id>",
+    "newValue": "<id type=\"integer\">1774510</id>"
+  },
+  {
+    "Line": 522,
+    "type": "Modified",
+    "oldValue": "                <id>158863</id>",
+    "newValue": "                <id>158863</id>"
+  },
+  {
+    "Line": 523,
+    "type": "Modified",
+    "oldValue": "</book>",
+    "newValue": "<description>In the astonishing finale to the His Dark Materials trilogy, Lyra and Will are in unspeakable danger. With help from Iorek Byrnison the armored bear and two tiny Gallivespian spies, they must journey to a dank and gray-lit world where no living soul has ever gone. All the while, Dr. Mary Malone builds a magnificent Amber Spyglass. An assassin hunts her down, and Lord Asriel, with a troop of shining angels, fights his mighty rebellion, in a battle of strange allies—and shocking sacrifice.<br /><br />As war rages and Dust drains from the sky, the fate of the living—and the dead—finally comes to depend on two children and the simple truth of one simple story.<br /><br /><b>A <i>New York Times</i> Bestseller</b><br /><b>A <i>Newsweek</i> Top 100 Book of All Time</b><br /><b>An <i>Entertainment Weekly</i> All-Time Greatest Novel</b><br /><b>Winner of the Whitbread (now Costa) Book of the Year Award.</b><br /><b>Winner of the British Book Award (Children's)</b><br /><b> </b><br />\"Pullman has created the last great fantasy masterpiece of the twentieth century. An astounding achievement.\" --<i>The Cincinnati Enquirer</i><br />\"Breathtaking adventure . . . a terrific story, eloquently told.\" destinies are all here . . . shaped and assembled into a narrative of tremendous pace by a man with a generous, precise intelligence. I am completely enchanted.\" --<i>The New York Times Book Review</i><br />\"Masterful. . . . This title confirms Pullman's inclusion in the company of C. S. Lewis and Tolkien.\" --<i>Smithsonian Magazine</i>\n        </description>\n</book>"
+  },
+  {
+    "Line": 525,
+    "type": "Modified",
+    "oldValue": "<name>Libraries</name>",
+    "newValue": "<books_count type=\"integer\">186</books_count>"
+  },
+  {
+    "Line": 525,
+    "type": "Modified",
+    "oldValue": "                <user_position>3</user_position>",
+    "newValue": "                <user_position>3</user_position>"
+  },
+  {
+    "Line": 526,
+    "type": "Modified",
+    "oldValue": "<link>https://www.goodreads.com/book_link/follow/8</link>",
+    "newValue": "<best_book_id type=\"integer\">18122</best_book_id>"
+  },
+  {
+    "Line": 526,
+    "type": "Modified",
+    "oldValue": "                <series>",
+    "newValue": "                <series>"
+  },
+  {
+    "Line": 527,
+    "type": "Modified",
+    "oldValue": "</book_link>",
+    "newValue": "<reviews_count dataType=\"integer\">287875</reviews_count>"
+  },
+  {
+    "Line": 527,
+    "type": "Modified",
+    "oldValue": "                    <id>44427</id>",
+    "newValue": ""
+  },
+  {
+    "Line": 527,
+    "type": "Modified",
+    "oldValue": "</book_links>",
+    "newValue": "<ratings_sum type=\"integer\">885112</ratings_sum>"
+  },
+  {
+    "Line": 527,
+    "type": "Modified",
+    "oldValue": "                    <title>",
+    "newValue": "                    <title>"
+  },
+  {
+    "Line": 528,
+    "type": "Modified",
+    "oldValue": "                        His Dark Materials",
+    "newValue": "                        His Dark Materials"
+  },
+  {
+    "Line": 529,
+    "type": "Modified",
+    "oldValue": "                    </title>",
+    "newValue": "                    </title>"
+  },
+  {
+    "Line": 530,
+    "type": "Modified",
+    "oldValue": "                    <description>",
+    "newValue": "                    <description>"
+  },
+  {
+    "Line": 531,
+    "type": "Modified",
+    "oldValue": "<work>",
+    "newValue": "<work>"
+  },
+  {
+    "Line": 531,
+    "type": "Modified",
+    "oldValue": "                        Also known as:",
+    "newValue": "                        Also known as:"
+  },
+  {
+    "Line": 532,
+    "type": "Modified",
+    "oldValue": "                        * Njegova temna tvar [Slovenian]",
+    "newValue": "                        * Njegova temna tvar [Slovenian]"
+  },
+  {
+    "Line": 533,
+    "type": "Modified",
+    "oldValue": "        </work>",
+    "newValue": "</work>"
+  },
+  {
+    "Line": 533,
+    "type": "Modified",
+    "oldValue": "                        * Het Gouden Kompas",
+    "newValue": "                        * Het Gouden Kompas"
+  },
+  {
+    "Line": 534,
+    "type": "Modified",
+    "oldValue": "                        * A la croisée des mondes",
+    "newValue": "                        * A la croisée des mondes"
+  },
+  {
+    "Line": 535,
+    "type": "Modified",
+    "oldValue": "                        * Queste oscure materie",
+    "newValue": "                        * Queste oscure materie"
+  },
+  {
+    "Line": 536,
+    "type": "Modified",
+    "oldValue": "                        * Universumin tomu",
+    "newValue": "                        * Universumin tomu"
+  },
+  {
+    "Line": 537,
+    "type": "Modified",
+    "oldValue": "                        * Karanlık Cevher",
+    "newValue": "                        * Karanlık Cevher"
+  },
+  {
+    "Line": 538,
+    "type": "Modified",
+    "oldValue": "                        * Jeho šerá hmota",
+    "newValue": "                        * Jeho šerá hmota"
+  },
+  {
+    "Line": 539,
+    "type": "Modified",
+    "oldValue": "                        * Jeho temné esence",
+    "newValue": "                        * Jeho temné esence"
+  },
+  {
+    "Line": 540,
+    "type": "Modified",
+    "oldValue": "                        * Тёмные начала",
+    "newValue": "                        * Тёмные начала"
+  },
+  {
+    "Line": 541,
+    "type": "Modified",
+    "oldValue": "                        * La Materia Oscura",
+    "newValue": "                        * La Materia Oscura"
+  },
+  {
+    "Line": 542,
+    "type": "Modified",
+    "oldValue": "                        * Fronteiras Do Universo",
+    "newValue": "                        * Fronteiras Do Universo"
+  },
+  {
+    "Line": 543,
+    "type": "Modified",
+    "oldValue": "                        * Mundos Paralelos",
+    "newValue": "                        * Mundos Paralelos"
+  },
+  {
+    "Line": 544,
+    "type": "Modified",
+    "oldValue": "                        * Η τριλογία του κόσμου",
+    "newValue": "                        * Η τριλογία του κόσμου"
+  },
+  {
+    "Line": 545,
+    "type": "Modified",
+    "oldValue": "                        * Det gyldne kompas",
+    "newValue": "                        * Det gyldne kompas"
+  },
+  {
+    "Line": 546,
+    "type": "Modified",
+    "oldValue": "                        * Den mörka materian",
+    "newValue": "                        * Den mörka materian"
+  },
+  {
+    "Line": 547,
+    "type": "Modified",
+    "oldValue": "                        * Mroczne materie",
+    "newValue": "                        * Mroczne materie"
+  },
+  {
+    "Line": 548,
+    "type": "Removed",
+    "oldValue": "</book>",
+    "newValue": ""
+  },
+  {
+    "Line": 547,
+    "type": "Modified",
+    "oldValue": "</book>",
+    "newValue": "</book>"
+  },
+  {
+    "Line": 547,
+    "type": "Modified",
+    "oldValue": "</book>",
+    "newValue": "</book>"
+  },
+  {
+    "Line": 547,
+    "type": "Modified",
+    "oldValue": "                        * Темные начала",
+    "newValue": "                        * Темные начала"
+  },
+  {
+    "Line": 548,
+    "type": "Modified",
+    "oldValue": "                        * Busola de aur",
+    "newValue": "                        * Busola de aur"
+  },
+  {
+    "Line": 549,
+    "type": "Modified",
+    "oldValue": "                        * Njegova mračna tkanja",
+    "newValue": "                        * Njegova mračna tkanja"
+  },
+  {
+    "Line": 550,
+    "type": "Modified",
+    "oldValue": "                        * Тъмните му материи",
+    "newValue": "                        * Тъмните му материи"
+  },
+  {
+    "Line": 551,
+    "type": "Modified",
+    "oldValue": "                        * Tema tumedad ained",
+    "newValue": "                        * Tema tumedad ained"
+  },
+  {
+    "Line": 552,
+    "type": "Modified",
+    "oldValue": "                        * Den mørke materien",
+    "newValue": "                        * Den mørke materien"
+  },
+  {
+    "Line": 553,
+    "type": "Modified",
+    "oldValue": "                        * ライラの冒険シリーズ",
+    "newValue": "                        * ライラの冒険シリーズ"
+  },
+  {
+    "Line": 554,
+    "type": "Modified",
+    "oldValue": "                        * 黑暗元素",
+    "newValue": "                        * 黑暗元素"
+  },
+  {
+    "Line": 555,
+    "type": "Modified",
+    "oldValue": "                        * חומריו האפלים",
+    "newValue": "                        * חומריו האפלים"
+  },
+  {
+    "Line": 556,
+    "type": "Modified",
+    "oldValue": "                    </description>",
+    "newValue": "                    </description>"
+  },
+  {
+    "Line": 557,
+    "type": "Modified",
+    "oldValue": "                    <note>",
+    "newValue": "                    <note>"
+  },
+  {
+    "Line": 558,
+    "type": "Modified",
+    "oldValue": "                    </note>",
+    "newValue": "                    </note>"
+  },
+  {
+    "Line": 559,
+    "type": "Modified",
+    "oldValue": "                    <series_works_count>9</series_works_count>",
+    "newValue": "                    <series_works_count>9</series_works_count>"
+  },
+  {
+    "Line": 560,
+    "type": "Modified",
+    "oldValue": "                    <primary_work_count>3</primary_work_count>",
+    "newValue": "                    <primary_work_count count=\"3\">3</primary_work_count>"
+  },
+  {
+    "Line": 561,
+    "type": "Modified",
+    "oldValue": "                    <numbered>true</numbered>",
+    "newValue": "                    <numbered>true</numbered>"
+  },
+  {
+    "Line": 562,
+    "type": "Modified",
+    "oldValue": "                </series>",
+    "newValue": "                </series>"
+  },
+  {
+    "Line": 563,
+    "type": "Modified",
+    "oldValue": "            </series_work>",
+    "newValue": "            </series_work>"
+  },
+  {
+    "Line": 564,
+    "type": "Modified",
+    "oldValue": "        </series_works>",
+    "newValue": "        </series_works>"
+  },
+  {
+    "Line": 565,
+    "type": "Modified",
+    "oldValue": "    </book>",
+    "newValue": "    </book>"
+  },
+  {
+    "Line": 603,
+    "type": "Modified",
+    "oldValue": "<similar_books>",
+    "newValue": "<similar_books>"
+  },
+  {
+    "Line": 604,
+    "type": "Modified",
+    "oldValue": "<book>",
+    "newValue": "<book>"
+  },
+  {
+    "Line": 611,
+    "type": "Modified",
+    "oldValue": "<work>\n                    <id>2557914</id>\n                </work>",
+    "newValue": "<work>\n                    <id>2557914</id>\n                </work>"
+  },
+  {
+    "Line": 614,
+    "type": "Modified",
+    "oldValue": "<isbn>1406308021</isbn>",
+    "newValue": "<isbn>1406308021</isbn>"
+  },
+  {
+    "Line": 615,
+    "type": "Modified",
+    "oldValue": "<isbn13>9781406308020</isbn13>",
+    "newValue": "<isbn13>9781406308020</isbn13>"
+  },
+  {
+    "Line": 616,
+    "type": "Modified",
+    "oldValue": "<average_rating>4.20</average_rating>",
+    "newValue": "<average_rating>4.20</average_rating>"
+  },
+  {
+    "Line": 617,
+    "type": "Modified",
+    "oldValue": "<ratings_count>11037</ratings_count>",
+    "newValue": "<ratings_count>11037</ratings_count>"
+  },
+  {
+    "Line": 618,
+    "type": "Modified",
+    "oldValue": "<publication_year>2008</publication_year>",
+    "newValue": "<publication_year domain=\"year\">2008</publication_year>"
+  },
+  {
+    "Line": 621,
+    "type": "Modified",
+    "oldValue": "<authors>\n                    <author>\n                        <id>32401</id>\n                        <name>Alison Croggon</name>\n                        <link>https://www.goodreads.com/author/show/32401.Alison_Croggon</link>\n                    </author>\n                </authors>",
+    "newValue": "<authors>\n                    <author>\n                        <id>32401</id>\n                        <name>Alison Croggon</name>\n                        <link>https://www.goodreads.com/author/show/32401.Alison_Croggon</link>\n                    </author>\n                </authors>"
+  },
+  {
+    "Line": 628,
+    "type": "Modified",
+    "oldValue": "</book>",
+    "newValue": "</book>\n            <author>Unknown Author</author>"
+  },
+  {
+    "Line": 850,
+    "type": "Modified",
+    "oldValue": "<similar_books>",
+    "newValue": "<similar_books>"
+  },
+  {
+    "Line": 851,
+    "type": "Modified",
+    "oldValue": "<book>",
+    "newValue": "<book>"
+  },
+  {
+    "Line": 852,
+    "type": "Modified",
+    "oldValue": "<id>270641</id>",
+    "newValue": "<id>270641</id>"
+  },
+  {
+    "Line": 853,
+    "type": "Modified",
+    "oldValue": "<title>Heart's Blood (Pit Dragon Chronicles, #2)</title>",
+    "newValue": "<title name=\"title\">Heart's Blood (Pit Dragon Chronicles, #2)</title>"
+  },
+  {
+    "Line": 854,
+    "type": "Modified",
+    "oldValue": "<title_without_series>Heart's Blood</title_without_series>",
+    "newValue": "<title_without_series domain=\"type\">Heart's Blood</title_without_series>"
+  },
+  {
+    "Line": 855,
+    "type": "Modified",
+    "oldValue": "<link>https://www.goodreads.com/book/show/270641.Heart_s_Blood</link>",
+    "newValue": "<link>https://www.goodreads.com/book/show/270641.Heart_s_Blood</link>"
+  },
+  {
+    "Line": 856,
+    "type": "Modified",
+    "oldValue": "<small_image_url>",
+    "newValue": "<small_image_url alt=\"Image description\">"
+  },
+  {
+    "Line": 857,
+    "type": "Modified",
+    "oldValue": "                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png",
+    "newValue": "                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png"
+  },
+  {
+    "Line": 858,
+    "type": "Modified",
+    "oldValue": "</small_image_url>",
+    "newValue": "</small_image_url>"
+  },
+  {
+    "Line": 859,
+    "type": "Modified",
+    "oldValue": "<image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png",
+    "newValue": "<image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png"
+  },
+  {
+    "Line": 860,
+    "type": "Modified",
+    "oldValue": "</image_url>",
+    "newValue": "</image_url>"
+  },
+  {
+    "Line": 861,
+    "type": "Modified",
+    "oldValue": "<num_pages>354</num_pages>",
+    "newValue": "<num_pages>354</num_pages>"
+  },
+  {
+    "Line": 862,
+    "type": "Modified",
+    "oldValue": "<work>",
+    "newValue": "<book>"
+  },
+  {
+    "Line": 863,
+    "type": "Modified",
+    "oldValue": "                    <id>3225146</id>",
+    "newValue": "                    <id>3225146</id>"
+  },
+  {
+    "Line": 864,
+    "type": "Modified",
+    "oldValue": "</work>",
+    "newValue": "</book>"
+  },
+  {
+    "Line": 865,
+    "type": "Modified",
+    "oldValue": "<isbn>015205118X</isbn>",
+    "newValue": "<isbn>015205118X</isbn>"
+  },
+  {
+    "Line": 866,
+    "type": "Modified",
+    "oldValue": "<isbn13>9780152051181</isbn13>",
+    "newValue": "<isbn13>9780321765723</isbn13>"
+  },
+  {
+    "Line": 867,
+    "type": "Modified",
+    "oldValue": "<average_rating>3.99</average_rating>",
+    "newValue": "<average_rating>3.99</average_rating>"
+  },
+  {
+    "Line": 868,
+    "type": "Modified",
+    "oldValue": "<ratings_count>5926</ratings_count>",
+    "newValue": "<ratings_count>5926</ratings_count>"
+  },
+  {
+    "Line": 869,
+    "type": "Modified",
+    "oldValue": "<publication_year>1996</publication_year>",
+    "newValue": "<publication_year>1996</publication_year>"
+  },
+  {
+    "Line": 870,
+    "type": "Modified",
+    "oldValue": "<publication_month/>",
+    "newValue": "<publication_month/>"
+  },
+  {
+    "Line": 871,
+    "type": "Modified",
+    "oldValue": "<publication_day/>",
+    "newValue": "<publication_day publication_day=\"2023-10-27\"/>"
+  },
+  {
+    "Line": 872,
+    "type": "Modified",
+    "oldValue": "<authors>",
+    "newValue": "<authors>"
+  },
+  {
+    "Line": 873,
+    "type": "Modified",
+    "oldValue": "                    <author>",
+    "newValue": "                    <author>"
+  },
+  {
+    "Line": 874,
+    "type": "Modified",
+    "oldValue": "                        <id>5989</id>",
+    "newValue": "                        <id>5989</id>"
+  },
+  {
+    "Line": 875,
+    "type": "Modified",
+    "oldValue": "                        <name>Jane Yolen</name>",
+    "newValue": "                        <name domain=\"type\">Jane Yolen</name>"
+  },
+  {
+    "Line": 876,
+    "type": "Modified",
+    "oldValue": "                        <link>https://www.goodreads.com/author/show/5989.Jane_Yolen</link>",
+    "newValue": "                        <link>https://www.goodreads.com/author/show/5989.Jane_Yolen</link>"
+  },
+  {
+    "Line": 877,
+    "type": "Modified",
+    "oldValue": "                    </author>",
+    "newValue": "                    </author>"
+  },
+  {
+    "Line": 878,
+    "type": "Modified",
+    "oldValue": "                </authors>",
+    "newValue": "                </authors>"
+  },
+  {
+    "Line": 879,
+    "type": "Modified",
+    "oldValue": "            </book>",
+    "newValue": "            </book>"
+  },
+  {
+    "Line": 880,
+    "type": "Modified",
+    "oldValue": "                <id>279664</id>",
+    "newValue": "                <id>279664</id>"
+  },
+  {
+    "Line": 881,
+    "type": "Modified",
+    "oldValue": "                <title>Enter the Enchanted (Everworld, #3)</title>",
+    "newValue": "                <title>Enter the Enchanted (Everworld, #3)</title>"
+  },
+  {
+    "Line": 882,
+    "type": "Modified",
+    "oldValue": "                <title_without_series>Enter the Enchanted</title_without_series>",
+    "newValue": "                <title_without_series>Enter the Enchanted</title_without_series>"
+  },
+  {
+    "Line": 883,
+    "type": "Modified",
+    "oldValue": "                <link>https://www.goodreads.com/book/show/279664.Enter_the_Enchanted</link>",
+    "newValue": "                <link>https://www.goodreads.com/book/show/279664.Enter_the_Enchanted</link>"
+  },
+  {
+    "Line": 884,
+    "type": "Modified",
+    "oldValue": "                <small_image_url>https://images.gr-assets.com/books/1328006443s/279664.jpg</small_image_url>",
+    "newValue": "                <small_image_url>https://images.gr-assets.com/books/1328006443s/279664.jpg</small_image_url>"
+  },
+  {
+    "Line": 885,
+    "type": "Modified",
+    "oldValue": "                <image_url>https://images.gr-assets.com/books/1328006443m/279664.jpg</image_url>",
+    "newValue": "                <image_url>https://images.gr-assets.com/books/1328006443m/279664.jpg</image_url>"
+  },
+  {
+    "Line": 886,
+    "type": "Modified",
+    "oldValue": "                <num_pages>169</num_pages>",
+    "newValue": "                <num_pages domain=\"page_count\">169</num_pages>"
+  },
+  {
+    "Line": 887,
+    "type": "Modified",
+    "oldValue": "                <work>",
+    "newValue": "                <work>"
+  },
+  {
+    "Line": 888,
+    "type": "Modified",
+    "oldValue": "                    <id>271264</id>",
+    "newValue": "                    <id>271264</id>"
+  },
+  {
+    "Line": 889,
+    "type": "Modified",
+    "oldValue": "                </work>",
+    "newValue": "                </work>"
+  },
+  {
+    "Line": 890,
+    "type": "Modified",
+    "oldValue": "                <isbn>0590877542</isbn>",
+    "newValue": "                <isbn>0590877542</isbn>"
+  },
+  {
+    "Line": 891,
+    "type": "Modified",
+    "oldValue": "                <isbn13>9780590877541</isbn13>",
+    "newValue": "                <isbn13>9780590877541</isbn13>"
+  },
+  {
+    "Line": 892,
+    "type": "Modified",
+    "oldValue": "                <average_rating>3.86</average_rating>",
+    "newValue": "                <average_rating>3.86</average_rating>"
+  },
+  {
+    "Line": 893,
+    "type": "Modified",
+    "oldValue": "                <ratings_count>2375</ratings_count>",
+    "newValue": "                <ratings_count>2375</ratings_count>"
+  },
+  {
+    "Line": 894,
+    "type": "Modified",
+    "oldValue": "                <publication_year>1999</publication_year>",
+    "newValue": "                <publication_year>1999</publication_year>"
+  },
+  {
+    "Line": 895,
+    "type": "Modified",
+    "oldValue": "                <publication_month>9</publication_month>",
+    "newValue": "                <publication_month>9</publication_month>"
+  },
+  {
+    "Line": 896,
+    "type": "Modified",
+    "oldValue": "                <publication_day/>",
+    "newValue": "                <publication_day/>"
+  },
+  {
+    "Line": 897,
+    "type": "Modified",
+    "oldValue": "                <authors>",
+    "newValue": "                <authors>"
+  },
+  {
+    "Line": 898,
+    "type": "Modified",
+    "oldValue": "                    <author>",
+    "newValue": "                    <author>"
+  },
+  {
+    "Line": 899,
+    "type": "Modified",
+    "oldValue": "                        <id>1036736</id>",
+    "newValue": "                        <id>1036736</id>"
+  },
+  {
+    "Line": 900,
+    "type": "Modified",
+    "oldValue": "                        <name>Katherine Applegate</name>",
+    "newValue": "                        <name>Katherine Applegate</name>"
+  },
+  {
+    "Line": 901,
+    "type": "Modified",
+    "oldValue": "                        <link>https://www.goodreads.com/author/show/1036736.Katherine_Applegate</link>",
+    "newValue": "                        <link type=\"url\">https://www.goodreads.com/author/show/1036736.Katherine_Applegate</link>"
+  },
+  {
+    "Line": 902,
+    "type": "Modified",
+    "oldValue": "                    </author>",
+    "newValue": "                    </author>"
+  },
+  {
+    "Line": 903,
+    "type": "Modified",
+    "oldValue": "                </authors>",
+    "newValue": "                </authors>"
+  },
+  {
+    "Line": 904,
+    "type": "Modified",
+    "oldValue": "            </book>",
+    "newValue": "            </book>"
+  },
+  {
+    "Line": 905,
+    "type": "Modified",
+    "oldValue": "</similar_books>",
+    "newValue": "</similar_books>"
+  },
+  {
+    "Line": 907,
+    "type": "Modified",
+    "oldValue": "</GoodreadsResponse>",
+    "newValue": "</GoodreadsResponse>"
+  }
+]

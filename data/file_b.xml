@@ -1,0 +1,731 @@
+<GoodreadsResponse>
+    <Request>
+        <key>all_men_must_serve</key>
+    </Request>
+    <book>
+        <id>18122</id>
+        <title>The Amber Spyglass (His Dark Materials, #3)</title>
+        <isbn>0440238153</isbn>
+        <isbn13>9780440238157</isbn13>
+        <asin></asin>
+        <kindle_asin>B00SSJYFB0</kindle_asin>
+        <marketplace_id>A1F83G8C2ARO7P</marketplace_id>
+        <image_url>https://images.gr-assets.com/books/1329189152m/18122.jpg</image_url>
+        <small_image_url alt="Image of a book cover">https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>
+        <publication_year>2003</publication_year>
+        <publication_month>9</publication_month>
+        <publication_day>9</publication_day>
+        <publisher>Laurel Leaf</publisher>
+        <language_code>eng</language_code>
+        <is_ebook>false</is_ebook>
+        <description>In the astonishing finale to the His Dark Materials trilogy, Lyra and Will are in unspeakable danger. With help from Iorek Byrnison the armored bear and two tiny Gallivespian spies, they must journey to a dank and gray-lit world where no living soul has ever gone. All the while, Dr. Mary Malone builds a magnificent Amber Spyglass. An assassin hunts her down, and Lord Asriel, with a troop of shining angels, fights his mighty rebellion, in a battle of strange allies—and shocking sacrifice.&lt;br /&gt;&lt;br /&gt;As war rages and Dust drains from the sky, the fate of the living—and the dead—finally comes to depend on two children and the simple truth of one simple story.&lt;br /&gt;&lt;br /&gt;&lt;b&gt;A &lt;i&gt;New York Times&lt;/i&gt; Bestseller&lt;/b&gt;&lt;br /&gt;&lt;b&gt;A &lt;i&gt;Newsweek&lt;/i&gt; Top 100 Book of All Time&lt;/b&gt;&lt;br /&gt;&lt;b&gt;An &lt;i&gt;Entertainment Weekly&lt;/i&gt; All-Time Greatest Novel&lt;/b&gt;&lt;br /&gt;&lt;b&gt;Winner of the Whitbread (now Costa) Book of the Year Award.&lt;/b&gt;&lt;br /&gt;&lt;b&gt;Winner of the British Book Award (Children's)&lt;/b&gt;&lt;br /&gt;&lt;b&gt; &lt;/b&gt;&lt;br /&gt;"Pullman has created the last great fantasy masterpiece of the twentieth century. An astounding achievement." --&lt;i&gt;The Cincinnati Enquirer&lt;/i&gt;&lt;br /&gt;"Breathtaking adventure . . . a terrific story, eloquently told." destinies are all here . . . shaped and assembled into a narrative of tremendous pace by a man with a generous, precise intelligence. I am completely enchanted." --&lt;i&gt;The New York Times Book Review&lt;/i&gt;&lt;br /&gt;"Masterful. . . . This title confirms Pullman's inclusion in the company of C. S. Lewis and Tolkien." --&lt;i&gt;Smithsonian Magazine&lt;/i&gt;
+        </description>
+        <work>
+            <id type="integer">1774510</id>
+            <books_count type="integer">186</books_count>
+            <best_book_id type="integer">18122</best_book_id>
+            <reviews_count dataType="integer">287875</reviews_count>
+            <ratings_sum type="integer">885112</ratings_sum>
+            <ratings_count type="integer">217751</ratings_count>
+            <text_reviews_count type="integer">6700</text_reviews_count>
+            <original_publication_year type="integer">2000</original_publication_year>
+            <original_publication_month kind="integer">10</original_publication_month>
+            <original_publication_day type="integer">10</original_publication_day>
+            <original_title>The Amber Spyglass</original_title>
+            <original_language_id nil="true" type="integer"></original_language_id>
+            <media_type>book</media_type>
+            <rating_dist>5:91274|4:70688|3:39153|2:11895|1:4741|total:217751</rating_dist>
+            <desc_user_id type="integer">614778</desc_user_id>
+            <default_chaptering_book_id nil="true" type="integer"></default_chaptering_book_id>
+            <default_description_language_code nil="true"></default_description_language_code>
+            <average_rating type="float">3.07</average_rating>
+        </work>
+        <average_rating>4.06</average_rating>
+        <num_pages>467</num_pages>
+        <format>Paperback</format>
+        <edition_information></edition_information>
+        <ratings_count>192,425</ratings_count>
+        <text_reviews_count>4787</text_reviews_count>
+        <url>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</url>
+        <link>https://www.goodreads.com/book/show/18122.The_Amber_Spyglass</link>
+        <authors>
+            <author>
+                <id>3618</id>
+                <name>Philip Pullman</name>
+                <role></role>
+                <image_url nophoto="false">https://images.gr-assets.com/authors/1396622492p5/3618.jpg
+                </image_url>
+                <small_image_url nophoto="false">https://images.gr-assets.com/authors/1396622492p2/3618.jpg
+                </small_image_url>
+                <link>https://www.goodreads.com/author/show/3618.Philip_Pullman</link>
+                <average_rating>3.99</average_rating>
+                <ratings_count>2500000</ratings_count>
+                <text_reviews_count>40885</text_reviews_count>
+            </author>
+        </authors>
+        <reviews_widget>
+            &lt;style&gt;
+            #goodreads-widget {
+            font-family: georgia, serif;
+            padding: 18px 0;
+            width:565px;
+            }
+            #goodreads-widget h1 {
+            font-weight:normal;
+            font-size: 16px;
+            border-bottom: 1px solid #BBB596;
+            margin-bottom: 0;
+            }
+            #goodreads-widget a {
+            text-decoration: none;
+            color:#660;
+            }
+            iframe{
+            background-color: #fff;
+            }
+            #goodreads-widget a:hover { text-decoration: underline; }
+            #goodreads-widget a:active {
+            color:#660;
+            }
+            #gr_footer {
+            width: 100%;
+            border-top: 1px solid #BBB596;
+            text-align: right;
+            }
+            #goodreads-widget .gr_branding{
+            color: #382110;
+            font-size: 11px;
+            text-decoration: none;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            }
+            &lt;/style&gt;
+            &lt;div id="goodreads-widget"&gt;
+            &lt;div id="gr_header"&gt;&lt;h1&gt;&lt;a rel="nofollow"
+            href="https://www.goodreads.com/book/show/18122.The_Amber_Spyglass"&gt;The Amber Spyglass Reviews&lt;/a&gt;&lt;/h1&gt;&lt;/div&gt;
+            &lt;iframe id="the_iframe" src="https://www.goodreads.com/api/reviews_widget_iframe?did=DEVELOPER_ID&amp;amp;format=html&amp;amp;isbn=0440238153&amp;amp;links=660&amp;amp;min_rating=&amp;amp;review_back=fff&amp;amp;stars=000&amp;amp;text=000"
+            width="565" height="400" frameborder="0"&gt;&lt;/iframe&gt;
+            &lt;div id="gr_footer"&gt;
+            &lt;a class="gr_branding" target="_blank" rel="nofollow"
+            href="https://www.goodreads.com/book/show/18122.The_Amber_Spyglass?utm_medium=api&amp;amp;utm_source=reviews_widget"&gt;Reviews
+            from Goodreads.com&lt;/a&gt;
+            &lt;/div&gt;
+            &lt;/div&gt;
+
+
+        </reviews_widget>
+        <popular_shelves>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="200"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="210"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="200"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="250"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+            <genre quantity="148"></genre>
+        </popular_shelves>
+        <book_links>
+            <book_link>
+                <name>Libraries</name>
+                <link>https://www.goodreads.com/book_link/follow/8</link>
+            </book_link>
+        </book_links>
+        <buy_links>
+            <buy_link>
+                <id>1</id>
+                <name>Amazon</name>
+                <link>https://www.goodreads.com/book_link/follow/1</link>
+            </buy_link>
+            <buy_link>
+                <id>10</id>
+                <name>Audible</name>
+            </buy_link>
+            <buy_link>
+                <id>3</id>
+                <name>Barnes &amp; Noble</name>
+                <link>https://www.goodreads.com/book_link/follow/3</link>
+            </buy_link>
+            <buy_link>
+                <id>1027</id>
+                <name>Kobo</name>
+                <link>https://www.goodreads.com/book_link/follow/1027</link>
+            </buy_link>
+            <buy_link>
+                <id>2102</id>
+                <name>Apple iBooks</name>
+                <link>https://www.goodreads.com/book_link/follow/2102</link>
+            </buy_link>
+            <buy_link>
+                <id>8036</id>
+                <name>Google Play</name>
+                <link>https://www.goodreads.com/book_link/follow/8036</link>
+            </buy_link>
+            <buy_link>
+                <name domain="type">Abebooks</name>
+                <link>https://www.goodreads.com/book_link/follow/4</link>
+            </buy_link>
+            <buy_link>
+                <id>882</id>
+            </buy_link>
+            <buy_link>
+                <id>9</id>
+                <name>Indigo</name>
+                <link>https://www.goodreads.com/book_link/follow/9</link>
+            </buy_link>
+            <buy_link>
+                <id>2</id>
+                <name>Half.com</name>
+                <link>https://www.goodreads.com/book_link/follow/2</link>
+            </buy_link>
+            <buy_link>
+                <id>5</id>
+                <name>Alibris</name>
+                <link>https://www.goodreads.com/book_link/follow/5</link>
+            </buy_link>
+            <buy_link>
+                <id>107</id>
+                <name>Better World Books</name>
+                <link>https://www.goodreads.com/book_link/follow/107</link>
+            </buy_link>
+            <buy_link>
+                <id>7</id>
+                <name>IndieBound</name>
+                <link>https://www.goodreads.com/book_link/follow/7</link>
+            </buy_link>
+        </buy_links>
+        <series_works>
+            <series_work>
+                <id>158863</id>
+                <user_position>3</user_position>
+                <series>
+                    <title>
+                        His Dark Materials
+
+                    </title>
+                    <description>
+                        Also known as:
+                        * Njegova temna tvar [Slovenian]
+                        * Het Gouden Kompas
+                        * A la croisée des mondes
+                        * Queste oscure materie
+                        * Universumin tomu
+                        * Karanlık Cevher
+                        * Jeho šerá hmota
+                        * Jeho temné esence
+                        * Тёмные начала
+                        * La Materia Oscura
+                        * Fronteiras Do Universo
+                        * Mundos Paralelos
+                        * Η τριλογία του κόσμου
+                        * Det gyldne kompas
+                        * Den mörka materian
+                        * Mroczne materie
+                        * Темные начала
+                        * Busola de aur
+                        * Njegova mračna tkanja
+                        * Тъмните му материи
+                        * Tema tumedad ained
+                        * Den mørke materien
+                        * ライラの冒険シリーズ
+                        * 黑暗元素
+                        * חומריו האפלים
+
+                    </description>
+                    <note>
+
+                    </note>
+                    <series_works_count>9</series_works_count>
+                    <primary_work_count count="3">3</primary_work_count>
+                    <numbered>true</numbered>
+                </series>
+            </series_work>
+        </series_works>
+        <similar_books>
+            <book>
+                <id>91234</id>
+                <title>The Crystal Prison (The Deptford Mice, #2)</title>
+                <title_without_series>The Crystal Prison</title_without_series>
+                <link type="url">https://www.goodreads.com/book/show/83501.The_Crystal_Prison</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>256</num_pages>
+                <work>
+                    <id>80617</id>
+                </work>
+                <isbn>1587171619</isbn>
+                <isbn13>9781587171611</isbn13>
+                <average_rating>4.00</average_rating>
+                <ratings_count>960</ratings_count>
+                <publication_year>2024</publication_year>
+                <publication_month>7</publication_month>
+                <publication_day>1</publication_day>
+                <authors>
+                    <author>
+                        <id>15016</id>
+                        <name>Robin Jarvis</name>
+                        <link>https://www.goodreads.com/author/show/15016.Robin_Jarvis</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>176534</id>
+                <title>High Wizardry (Young Wizards, #3)</title>
+                <title_without_series>High Wizardry</title_without_series>
+                <link>https://www.goodreads.com/book/show/176534.High_Wizardry</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>372</num_pages>
+                <work>
+                    <id>3173709</id>
+                </work>
+                <isbn13>9780152049416</isbn13>
+                <average_rating>4.02</average_rating>
+                <ratings_count>9585</ratings_count>
+                <publication_year>2003</publication_year>
+                <publication_month>10</publication_month>
+                <publication_day>1</publication_day>
+                <authors>
+                    <author>
+                        <id>11761</id>
+                        <name>Diane Duane</name>
+                        <link>https://www.goodreads.com/author/show/11761.Diane_Duane</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>295169</id>
+                <title>The Wind Singer (Wind on Fire, #1)</title>
+                <title_without_series>The Wind Singer</title_without_series>
+                <link type="url">https://www.goodreads.com/book/show/295169.The_Wind_Singer</link>
+                <small_image_url>https://images.gr-assets.com/books/1293635554s/295169.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1293635554m/295169.jpg</image_url>
+                <num_pages>486</num_pages>
+                <work>
+                    <id>2919537</id>
+                </work>
+                <isbn>0786814179</isbn>
+                <isbn13>9780786814176</isbn13>
+                <average_rating>3.84</average_rating>
+                <ratings_count count="8765">14522</ratings_count>
+                <publication_year>2002</publication_year>
+                <publication_month>5</publication_month>
+                <publication_day domain="day">1</publication_day>
+                <authors>
+                    <author>&lt;author&gt;
+                        &lt;id&gt;12345&lt;/id&gt;
+                        &lt;name&gt;Jane Austen&lt;/name&gt;
+                        &lt;link&gt;https://www.goodreads.com/author/show/12345.Jane_Austen&lt;/link&gt;
+                        &lt;/author&gt;<id>46130</id>
+                        <name>William Nicholson</name>
+                        <link>https://www.goodreads.com/author/show/46130.William_Nicholson</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>2550219</id>
+                <title>The Singing (The Books of Pellinor, #4)</title>
+                <title_without_series>The Singing</title_without_series>
+                <link>https://www.goodreads.com/book/show/2550219.The_Singing</link>
+                <small_image_url>https://images.gr-assets.com/books/1331239719s/2550219.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1331239719m/2550219.jpg</image_url>
+                <num_pages>496</num_pages>
+                <work>
+                    <id>2557914</id>
+                </work>
+                <isbn>1406308021</isbn>
+                <isbn13>9781406308020</isbn13>
+                <average_rating>4.20</average_rating>
+                <ratings_count>11037</ratings_count>
+                <publication_year domain="year">2008</publication_year>
+                <publication_month>9</publication_month>
+                <publication_day>1</publication_day>
+                <authors>
+                    <author>
+                        <id>32401</id>
+                        <name>Alison Croggon</name>
+                        <link>https://www.goodreads.com/author/show/32401.Alison_Croggon</link>
+                    </author>
+                </authors>
+                <author>Unknown Author</author>
+            </book>
+            <book>
+                <id>219110</id>
+                <title>A Darkling Plain (The Hungry City Chronicles, #4)</title>
+                <title_without_series>A Darkling Plain</title_without_series>
+                <link>https://www.goodreads.com/book/show/219110.A_Darkling_Plain</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>600</num_pages>
+                <work>
+                    <id>2470237</id>
+                </work>
+                <isbn>0439943469</isbn>
+                <isbn13 id="9780439943468">9780439943468</isbn13>
+                <average_rating>4.32</average_rating>
+                <ratings_count>3923</ratings_count>
+                <publication_year></publication_year>
+                <publication_day></publication_day>
+                <authors>
+                    <author>
+                        <id domain="id">27379</id>
+                        <name>Philip Reeve</name>
+                        <link>https://www.goodreads.com/author/show/27379.Philip_Reeve</link>
+                        <genre>Fantasy</genre>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>222576</id>
+                <title>The Grey King (The Dark Is Rising, #4)</title>
+                <title_without_series>The Grey King</title_without_series>
+                <link>https://www.goodreads.com/book/show/222576.The_Grey_King</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>192</num_pages>
+                <work>
+                    <id>2887072</id>
+                </work>
+                <isbn>1416949674</isbn>
+                <isbn13 id="9781416949671">9781416949671</isbn13>
+                <average_rating>4.18</average_rating>
+                <ratings_count>30008</ratings_count>
+                <publication_year>2007</publication_year>
+                <publication_month>5</publication_month>
+                <publication_day>8</publication_day>
+                <authors>
+                    <author>
+                        <id>7309</id>
+                        <name>Susan Cooper</name>
+                        <link>https://www.goodreads.com/author/show/7308.Susan_Cooper</link>
+                        <biography>A celebrated author known for her historical fiction.</biography>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>768878</id>
+                <title>Abarat (Abarat, #1)</title>
+                <title_without_series>Abarat</title_without_series>
+                <link>https://www.goodreads.com/book/show/768878.Abarat</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>393</num_pages>
+                <work>
+                    <id>2785303</id>
+                </work>
+                <isbn>0064407330</isbn>
+                <isbn13>9780064407335</isbn13>
+                <average_rating>4.08</average_rating>
+                <ratings_count>22353</ratings_count>
+                <publication_year></publication_year>
+                <publication_month></publication_month>
+                <publication_day></publication_day>
+                <authors>
+                    <author>&lt;author&gt;
+                        &lt;id&gt;10366&lt;/id&gt;
+                        &lt;name&gt;Clive Barker&lt;/name&gt;
+                        &lt;link&gt;https://www.goodreads.com/author/show/10366.Clive_Barker&lt;/link&gt;
+                        &lt;/author&gt;<id>10366</id>
+                        <name>Clive Barker</name>
+                        <link>https://www.goodreads.com/author/show/10366.Clive_Barker</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>334643</id>
+                <title>Abhorsen (Abhorsen, #3)</title>
+                <title_without_series>Abhorsen</title_without_series>
+                <link>https://www.goodreads.com/book/show/334643.Abhorsen</link>
+                <small_image_url>https://images.gr-assets.com/books/1401683669s/334643.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1401683669m/334643.jpg</image_url>
+                <num_pages>358</num_pages>
+                <work>
+                    <id>2339177</id>
+                </work>
+                <isbn>0060278250</isbn>
+                <isbn13>9780060278250</isbn13>
+                <average_rating>4.29</average_rating>
+                <ratings_count>87355</ratings_count>
+                <publication_year></publication_year>
+                <publication_month></publication_month>
+                <publication_day></publication_day>
+                <authors>
+                    <author>
+                        <id>8347</id>
+                        <name>Garth Nix</name>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>153795</id>
+                <title>Squire (Protector of the Small, #3)</title>
+                <link>https://www.goodreads.com/book/show/153795.Squire</link>
+                <small_image_url>
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>400</num_pages>
+                <work>
+                    <id>1142883</id>
+                </work>
+                <isbn></isbn>
+                <isbn13></isbn13>
+                <average_rating>4.27</average_rating>
+                <ratings_count>39948</ratings_count>
+                <publication_year>2007</publication_year>
+                <release_month>12</release_month>
+                <publication_day>18</publication_day>
+                <authors>
+                    <author>
+                        <id>8596</id>
+                        <name>Tamora Pierce</name>
+                        <link>https://www.goodreads.com/author/show/8596.Tamora_Pierce</link>
+                    </author>
+                </authors>
+                <publication_date publication_date="2023-10-26">2023-10-26</publication_date>
+            </book>
+            <book>
+                <id>14565</id>
+                <title>Dangerous Angels (Weetzie Bat, #1-5)</title>
+                <title_without_series>Dangerous Angels</title_without_series>
+                <link>https://www.goodreads.com/book/show/14565.Dangerous_Angels</link>
+                <small_image_url>https://images.gr-assets.com/books/1166639454s/14565.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1166639454m/14565.jpg</image_url>
+                <num_pages>478</num_pages>
+                <work>
+                    <id>990480</id>
+                    <name>Product_ID</name>
+                </work>
+                <isbn>0064406970</isbn>
+                <isbn13>9780064406970</isbn13>
+                <average_rating>4.27</average_rating>
+                <ratings_count>7876</ratings_count>
+                <publication_year></publication_year>
+                <publication_month></publication_month>
+                <publication_day></publication_day>
+                <authors>
+                    <author>
+                        <id>9072</id>
+                        <name>Francesca Lia Block</name>
+                        <url>https://www.goodreads.com/author/show/9072.Francesca_Lia_Block</url>
+                    </author>
+                </authors>
+                <author>Weetzie Bat</author>
+            </book>
+            <book>
+                <id>34284</id>
+                <title>The Chronicles of Chrestomanci, Vol. 1 (Chrestomanci, #1-2)</title>
+                <title_without_series>The Chronicles of Chrestomanci, Vol. 1</title_without_series>
+                <link>https://www.goodreads.com/book/show/34284.The_Chronicles_of_Chrestomanci_Vol_1</link>
+                <small_image_url>https://images.gr-assets.com/books/1300013617s/34284.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1300013617m/34284.jpg</image_url>
+                <num_pages>598</num_pages>
+                <work>
+                    <id scope="id">34288</id>
+                </work>
+                <isbn>006447268X</isbn>
+                <isbn13>9780064472685</isbn13>
+                <average_rating>4.22</average_rating>
+                <ratings_count>12489</ratings_count>
+                <publication_year></publication_year>
+                <publication_month></publication_month>
+                <publication_day></publication_day>
+                <authors>
+                    <author>
+                        <name domain="author">Diana Wynne Jones</name>
+                        <link>https://www.goodreads.com/author/show/4260.Diana_Wynne_Jones</link>
+                    </author>
+                </authors>
+                <author>Unknown Author</author>
+            </book>
+            <book>
+                <title>City of Stars (Stravaganza, #2)</title>
+                <title_without_series>City of Stars</title_without_series>
+                <link>https://www.goodreads.com/book/show/250026.City_of_Stars</link>
+                <small_image_url>https://images.gr-assets.com/books/1340963135s/250026.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1340963135m/250026.jpg</image_url>
+                <num_pages>459</num_pages>
+                <work>
+                    <id>3877942</id>
+                </work>
+                <isbn>1582349827</isbn>
+                <isbn13>9781582349824</isbn13>
+                <average_rating>4.01</average_rating>
+                <ratings_count>6481</ratings_count>
+                <publication_year>2005</publication_year>
+                <publication_month>3</publication_month>
+                <publication_day>24</publication_day>
+                <authors>
+                    <author>
+                        <id scope="id">23138</id>
+                        <name>Mary Hoffman</name>
+                        <link>https://www.goodreads.com/author/show/23138.Mary_Hoffman</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>270641</id>
+                <title name="title">Heart's Blood (Pit Dragon Chronicles, #2)</title>
+                <title_without_series domain="type">Heart's Blood</title_without_series>
+                <link>https://www.goodreads.com/book/show/270641.Heart_s_Blood</link>
+                <small_image_url alt="Image description">
+                    https://s.gr-assets.com/assets/nophoto/book/50x75-a91bf249278a81aabab721ef782c4a74.png
+                </small_image_url>
+                <image_url>https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png
+                </image_url>
+                <num_pages>354</num_pages>
+                <book>
+                    <id>3225146</id>
+                </book>
+                <isbn>015205118X</isbn>
+                <isbn13>9780321765723</isbn13>
+                <average_rating>3.99</average_rating>
+                <ratings_count>5926</ratings_count>
+                <publication_year>1996</publication_year>
+                <publication_month></publication_month>
+                <publication_day publication_day="2023-10-27"></publication_day>
+                <authors>
+                    <author>
+                        <id>5989</id>
+                        <name domain="type">Jane Yolen</name>
+                        <link>https://www.goodreads.com/author/show/5989.Jane_Yolen</link>
+                    </author>
+                </authors>
+            </book>
+            <book>
+                <id>279664</id>
+                <title>Enter the Enchanted (Everworld, #3)</title>
+                <title_without_series>Enter the Enchanted</title_without_series>
+                <link>https://www.goodreads.com/book/show/279664.Enter_the_Enchanted</link>
+                <small_image_url>https://images.gr-assets.com/books/1328006443s/279664.jpg</small_image_url>
+                <image_url>https://images.gr-assets.com/books/1328006443m/279664.jpg</image_url>
+                <num_pages domain="page_count">169</num_pages>
+                <work>
+                    <id>271264</id>
+                </work>
+                <isbn>0590877542</isbn>
+                <isbn13>9780590877541</isbn13>
+                <average_rating>3.86</average_rating>
+                <ratings_count>2375</ratings_count>
+                <publication_year>1999</publication_year>
+                <publication_month>9</publication_month>
+                <publication_day></publication_day>
+                <authors>
+                    <author>
+                        <id>1036736</id>
+                        <name>Katherine Applegate</name>
+                        <link type="url">https://www.goodreads.com/author/show/1036736.Katherine_Applegate</link>
+                        <biography>Author of multiple acclaimed novels, known for her imaginative storytelling.
+                        </biography>
+                    </author>
+                </authors>
+            </book>
+        </similar_books>
+        <author>Philip Pullman</author>
+        <author>Philip Pullman</author>
+    </book>
+</GoodreadsResponse>

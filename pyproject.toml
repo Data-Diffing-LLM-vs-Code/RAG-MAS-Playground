@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag"
+version = "0.1.0"
+description = "Modular Agentic RAG Pipeline for XML Data Diffing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain",
+    "langchain-core",
+    "langchain-text-splitters",
+    "langchain-ollama",
+    "langchain-qdrant",
+    "langchain-huggingface",
+    "qdrant-client",
+    "lxml",
+    "sentence-transformers",
+    "fastembed",
+    "langgraph",
+    "pydantic",
+    "transformers",
+    "torch",
+    "ollama",
+    "FlagEmbedding",
+    "python-dotenv",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
