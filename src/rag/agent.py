@@ -1,17 +1,14 @@
-from dataclasses import dataclass
-from enum import Enum
 import json
 import logging
-import re
 import time
+from dataclasses import dataclass
+from enum import Enum
 from typing import Any
 
-from langchain.agents import create_agent
-from langchain.agents.structured_output import ToolStrategy, ProviderStrategy
 from langchain_core.documents import Document
-from langchain_ollama import ChatOllama
+from langchain_core.exceptions import OutputParserException
 from ollama import ResponseError
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from .pipeline import XMLRagPipeline
 
@@ -27,8 +24,8 @@ class ChangeType(str, Enum):
 class XmlDiffItem(BaseModel):
     Line: int = Field(description="Exact 1-based line number from File A")
     type: ChangeType = Field(description="Type of change: Added, Removed, or Modified")
-    oldValue: str = Field(default="", description="Original XML line(s) in File A (empty if Added)")
-    newValue: str = Field(default="", description="Updated XML line(s) in File B (empty if Removed)")
+    oldValue: str = Field(description="Original XML line(s) in File A (empty if Added)")
+    newValue: str = Field(description="Updated XML line(s) in File B (empty if Removed)")
 
 
 class XmlDiffOutput(BaseModel):
@@ -38,171 +35,82 @@ class XmlDiffOutput(BaseModel):
     )
 
 
-def line_sort_key(item: dict) -> float:
-    raw_line = item.get("Line")
-    try:
-        return int(raw_line)
-    except (TypeError, ValueError):
-        return float("inf")
-
-
-def filter_and_dedupe_diffs(diffs: list[dict]) -> list[dict]:
-    seen: set[tuple[int | str | None, str, str, str]] = set()
-    cleaned: list[dict] = []
-
-    for item in diffs:
-        change_type = str(item.get("type", "")).strip()
-        old_val = str(item.get("oldValue", ""))
-        new_val = str(item.get("newValue", ""))
-
-        if change_type.lower() == "modified" and old_val.strip() == new_val.strip():
-            continue
-        if change_type.lower() == "added" and not new_val.strip():
-            continue
-        if change_type.lower() == "removed" and not old_val.strip():
-            continue
-
-        key = (item.get("Line"), change_type.lower(), old_val.strip(), new_val.strip())
-        if key in seen:
-            continue
-        seen.add(key)
-        cleaned.append(item)
-
-    return cleaned
-
-
-def adjust_line_offsets(sorted_diffs: list[dict]) -> list[dict]:
-    line_offset = 0
-    pending_offset = 0
-    prev_orig_line: int | None = None
-    adjusted_diffs = []
-
-    for item in sorted_diffs:
-        raw_line = item.get("Line")
-        try:
-            orig_line = int(raw_line)
-        except (TypeError, ValueError):
-            adjusted_diffs.append(item)
-            continue
-
-        if prev_orig_line is not None and orig_line != prev_orig_line:
-            line_offset += pending_offset
-            pending_offset = 0
-
-        updated_item = dict(item)
-        updated_item["Line"] = max(1, orig_line + line_offset)
-        adjusted_diffs.append(updated_item)
-        prev_orig_line = orig_line
-
-        change_type = str(item.get("type", "")).strip().lower()
-        old_val = str(item.get("oldValue", ""))
-        new_val = str(item.get("newValue", ""))
-
-        old_line_count = len(old_val.splitlines()) if old_val else 0
-        new_line_count = len(new_val.splitlines()) if new_val else 0
-
-        if change_type == "removed":
-            pending_offset -= max(1, old_line_count)
-        elif change_type == "added":
-            pending_offset += max(1, new_line_count)
-        else:
-            pending_offset += new_line_count - old_line_count
-
-    return adjusted_diffs
-
-
-_EMPTY_PAIR_RE = re.compile(r"<([A-Za-z_][\w:.-]*)([^>]*)>\s*</\1>")
-_SELF_CLOSE_SPACE_RE = re.compile(r"\s+/>")
-
-
-def _normalize_xml_line(line: str) -> str:
-    collapsed = " ".join(line.strip().split())
-    collapsed = _EMPTY_PAIR_RE.sub(r"<\1\2/>", collapsed)
-    return _SELF_CLOSE_SPACE_RE.sub("/>", collapsed)
-
-
-def attach_line_numbers(chunk, full_xml_lines: list[str]) -> str:
-    meta = chunk.metadata or {}
-    start_line = int(meta.get("start_line") or 1)
-    depth = int(meta.get("depth") or 0)
-    prefix_count = depth + (1 if meta.get("sub_chunk") is not None else 0)
-
-    chunk_lines = chunk.page_content.splitlines()
-    if prefix_count * 2 >= len(chunk_lines):
-        prefix_count = 0
-
-    normalized_full_lines = [_normalize_xml_line(line) for line in full_xml_lines]
-    body_start_idx = max(0, start_line - 1)
-
-    def _matches(idx: int, stripped: str, norm_line: str) -> bool:
-        return full_xml_lines[idx].strip() == stripped or normalized_full_lines[idx] == norm_line
-
-    # Resolve leading synthetic ancestor open tags inner-to-outer up to body_start_idx
-    ancestor_line_nos: list[int | None] = [None] * prefix_count
-    anc_cursor = body_start_idx
-    for i in range(prefix_count - 1, -1, -1):
-        stripped = chunk_lines[i].strip()
-        norm_line = _normalize_xml_line(chunk_lines[i])
-        for idx in range(anc_cursor, -1, -1):
-            if _matches(idx, stripped, norm_line):
-                ancestor_line_nos[i] = idx + 1
-                anc_cursor = idx - 1
-                break
-
-    numbered_lines: list[str] = []
-    for i in range(prefix_count):
-        line_no = ancestor_line_nos[i]
-        numbered_lines.append(f"Line {line_no}: {chunk_lines[i]}" if line_no is not None else f"Line ?: {chunk_lines[i]}")
-
-    body_cursor = body_start_idx
-    if prefix_count > 0 and ancestor_line_nos[-1] == body_start_idx + 1:
-        body_cursor += 1
-    for line in chunk_lines[prefix_count:]:
-        stripped = line.strip()
-        norm_line = _normalize_xml_line(line)
-        matched_line_no = None
-
-        for idx in range(body_cursor, len(full_xml_lines)):
-            if _matches(idx, stripped, norm_line):
-                matched_line_no = idx + 1
-                body_cursor = idx + 1
-                break
-
-        if matched_line_no is not None:
-            numbered_lines.append(f"Line {matched_line_no}: {line}")
-        else:
-            numbered_lines.append(f"Line ?: {line}")
-
-    return "\n".join(numbered_lines)
-
-
 @dataclass
 class XmlDiffAgent:
-    """Agentic XML diff runner backed by an XMLRagPipeline."""
+    """Finds XML differences between File A and an indexed File B"""
 
     pipeline: XMLRagPipeline
     system_prompt: str
-    reasoning: bool = False
+    retrieval_system_prompt: str
+    llm: Any
     doc_id: str | None = None
     initial_top_k: int = 3
     tool_top_k: int = 5
-    llm: Any = None
     max_tool_calls: int = 1
-    recursion_limit: int = 6
+
+    def run(
+            self,
+            question: str,
+            source_xml: str,
+            source_chunks: list[Document] | None = None,
+    ) -> str:
+        """
+        Chunk File A, diff every chunk against File B in 2 steps.
+
+        Step 1: Optionally call a search tool if the initial File B chunks are missing context.
+        Step 2: Ask the LLM for structured JSON diffs
+
+        The reason it's split up in two steps is because the AI would get confused and output in a bogus JSON schema
+        instead of either the tool calling schema OR the output schema :(
+        """
+        chunks = source_chunks if source_chunks is not None else self.pipeline.chunk(source_xml, doc_id="file_a")
+        file_a_lines = source_xml.splitlines()
+        all_diffs: list[dict] = []
+
+        for i, chunk in enumerate(chunks, start=1):
+            start_time = time.perf_counter()
+            xpath = chunk.metadata.get("xpath", "")
+            logger.info("Processing File A Chunk %d/%d (%s)...", i, len(chunks), xpath)
+
+            chunk_diffs = self.diff_chunk(question, chunk, file_a_lines)
+            all_diffs.extend(chunk_diffs)
+
+            elapsed = time.perf_counter() - start_time
+            logger.info("Done in %.1fs (%d changes detected)", elapsed, len(chunk_diffs))
+
+        # Clean up duplicates
+        cleaned = clean_diffs(all_diffs)
+        cleaned.sort(key=lambda item: item["Line"])
+        return json.dumps(cleaned, indent=2, ensure_ascii=False)
 
     def diff_chunk(
-        self,
-        user_prompt: str,
-        chunk: Document,
-        full_xml_lines: list[str],
+            self,
+            user_prompt: str,
+            chunk: Document,
+            file_a_lines: list[str],
     ) -> list[dict]:
-        initial_docs = self.pipeline.retrieve(
-            query=chunk,
-            top_k=self.initial_top_k,
-            doc_id=self.doc_id,
-        )
-        initial_retrieval = self.pipeline.format_context(initial_docs)
-        numbered_source_chunk = attach_line_numbers(chunk, full_xml_lines)
+        # Retrieve initial matching chunks from File B
+        initial_docs = self.pipeline.retrieve(query=chunk, top_k=self.initial_top_k, doc_id=self.doc_id)
+        initial_context = self.pipeline.format_context(initial_docs)
+
+        # Prefix each line of the File A chunk with "Line N:" so the LLM knows exact line numbers
+        numbered_chunk = attach_line_numbers(chunk, file_a_lines)
+
+        # Step 1: Let the LLM optionally retrieve more chunks from File B
+        extra_context = self._get_extra_context(numbered_chunk, initial_context)
+
+        # Combine all File B context for Step 2
+        file_b_context = f"---- INITIAL RETRIEVED CONTEXT FROM FILE B ----\n{initial_context}"
+        if extra_context:
+            file_b_context += f"\n\n---- ADDITIONAL RETRIEVED CONTEXT FROM FILE B ----\n{extra_context}"
+
+        # Step 2: Generate the structured JSON diff
+        return self._generate_diff(user_prompt, numbered_chunk, file_b_context)
+
+    def _get_extra_context(self, numbered_chunk: str, initial_context: str) -> str:
+        """Step 1"""
+        if self.max_tool_calls <= 0:
+            return ""
 
         search_tool = self.pipeline.create_search_tool(
             top_k=self.tool_top_k,
@@ -210,55 +118,132 @@ class XmlDiffAgent:
             max_calls=self.max_tool_calls,
             name="retrieve_more_chunks_from_file_b",
         )
-        agent = create_agent(
-            model=self.llm,
-            tools=[search_tool],
-            system_prompt=self.system_prompt,
-            #response_format=ToolStrategy(XmlDiffOutput, handle_errors=True),
-            response_format=ProviderStrategy(XmlDiffOutput),
-        )
-        input = {
-            "messages": [{
+        messages = [
+            {"role": "system", "content": self.retrieval_system_prompt},
+            {
+                "role": "user",
+                "content": (
+                    f"---- SOURCE CHUNK FILE A ----\n{numbered_chunk}\n\n"
+                    f"---- INITIAL RETRIEVED CONTEXT FROM FILE B ----\n{initial_context}"
+                ),
+            },
+        ]
+
+        try:
+            ai_msg = self.llm.bind_tools([search_tool]).invoke(messages)
+        except ResponseError as exc:
+            logger.warning("Retrieval tool step failed (%s); continuing with initial context.", exc)
+            return ""
+
+        # Execute any tool calls the LLM requested (up to max_tool_calls)
+        results: list[str] = []
+        for tool_call in ai_msg.tool_calls[:self.max_tool_calls]:
+            if tool_call.get("name") == search_tool.name:
+                output = search_tool.invoke(tool_call.get("args", {}))
+                if output:
+                    results.append(str(output))
+
+        return "\n\n---\n\n".join(results)
+
+    def _generate_diff(self, user_prompt: str, numbered_chunk: str, file_b_context: str) -> list[dict]:
+        """Step 2"""
+        messages = [
+            {"role": "system", "content": self.system_prompt},
+            {
                 "role": "user",
                 "content": (
                     f"{user_prompt}\n"
-                    f"---- SOURCE CHUNK FILE A ----\n{numbered_source_chunk}\n\n"
-                    f"---- INITIAL RETRIEVED CONTEXT FROM FILE B ----\n{initial_retrieval}"
+                    f"---- SOURCE CHUNK FILE A ----\n{numbered_chunk}\n\n"
+                    f"{file_b_context}"
                 ),
-            }]
-        }
+            },
+        ]
 
-        response = agent.invoke(
-            input=input,
-            config={"recursion_limit": self.recursion_limit},
-        )
-        structured = response.get("structured_response")
-        if not structured:
+        structured_llm = self.llm.with_structured_output(XmlDiffOutput, method="json_schema")
+        try:
+            result: XmlDiffOutput | None = structured_llm.invoke(messages)
+            if not result:
+                return []
+            return [item.model_dump(mode="json") for item in result.changes]
+        except (OutputParserException, ValidationError, ValueError, ResponseError) as exc:
+            logger.warning("Structured diff failed (%s).", exc)
             return []
-        return [item.model_dump(mode="json") for item in structured.changes]
 
-    def run(
-        self,
-        question: str,
-        source_xml: str,
-        source_chunks: list[Document] | None = None,
-    ) -> str:
-        chunks = source_chunks if source_chunks is not None else self.pipeline.chunk(source_xml, doc_id="file_a")
-        merged_diffs: list[dict] = []
-        full_xml_lines = source_xml.splitlines()
 
-        for i, chunk in enumerate(chunks):
-            t0 = time.perf_counter()
-            xpath = chunk.metadata.get("xpath", "")
-            logger.info("Processing File A Chunk %d/%d (%s)...", i + 1, len(chunks), xpath)
+# -------------------------
+# helper functions for attaching line numbers
 
-            chunk_diffs = self.diff_chunk(question, chunk, full_xml_lines)
-            merged_diffs.extend(chunk_diffs)
 
-            elapsed = time.perf_counter() - t0
-            logger.info("Done in %.1fs (%d changes detected)", elapsed, len(chunk_diffs))
+def attach_line_numbers(chunk: Document, file_a_lines: list[str]) -> str:
+    """Prefix every line in `chunk` with its 1-based line number from File A (e.g. 'Line 42: <id>1</id>')."""
+    meta = chunk.metadata
+    start_idx = int(meta["start_line"])
+    chunk_lines = chunk.page_content.splitlines()
 
-        cleaned_diffs = filter_and_dedupe_diffs(merged_diffs)
-        cleaned_diffs.sort(key=line_sort_key)
-        final_diffs = adjust_line_offsets(cleaned_diffs)
-        return json.dumps(final_diffs, indent=2, ensure_ascii=False)
+    # Chunks start with wrapper opening tags for their parent/ancestor elements.
+    wrapper_count = int(meta["depth"]) + (1 if meta.get("sub_chunk") is not None else 0)
+    if wrapper_count * 2 >= len(chunk_lines):
+        wrapper_count = 0
+
+    def matches(file_idx: int, chunk_line: str) -> bool:
+        return (
+                file_a_lines[file_idx].strip() == chunk_line.strip()
+        )
+
+    # 1. Find line numbers for the leading wrapper tags by searching backwards from start_idx
+    wrapper_lines: list[int | None] = [None] * wrapper_count
+    cursor = start_idx
+    for i in range(wrapper_count - 1, -1, -1):
+        for file_idx in range(cursor, -1, -1):
+            if matches(file_idx, chunk_lines[i]):
+                wrapper_lines[i] = file_idx + 1
+                cursor = file_idx - 1
+                break
+
+    numbered = [
+        f"Line {line_no if line_no is not None else '?'}: {chunk_lines[i]}"
+        for i, line_no in enumerate(wrapper_lines)
+    ]
+
+    # 2. Find line numbers for the chunk body by searching forwards from start_idx
+    body_cursor = start_idx
+    if wrapper_count > 0 and wrapper_lines[-1] == start_idx + 1:
+        body_cursor += 1
+
+    for line in chunk_lines[wrapper_count:]:
+        found_line = None
+        for file_idx in range(body_cursor, len(file_a_lines)):
+            if matches(file_idx, line):
+                found_line = file_idx + 1
+                body_cursor = file_idx + 1
+                break
+        numbered.append(f"Line {found_line if found_line is not None else '?'}: {line}")
+
+    return "\n".join(numbered)
+
+
+def clean_diffs(diffs: list[dict]) -> list[dict]:
+    """Remove broken diffs and duplicates."""
+    seen: set[tuple[int, str, str, str]] = set()
+    cleaned: list[dict] = []
+
+    for item in diffs:
+        change_type = str(item.get("type", "")).strip().lower()
+        old_val = str(item.get("oldValue", "")).strip()
+        new_val = str(item.get("newValue", "")).strip()
+
+        # Skip broken diffs
+        if change_type == "modified" and old_val == new_val:
+            continue
+        if change_type == "added" and not new_val:
+            continue
+        if change_type == "removed" and not old_val:
+            continue
+
+        # Deduplicate across overlapping chunks
+        key = (int(item["Line"]), change_type, old_val, new_val)
+        if key not in seen:
+            seen.add(key)
+            cleaned.append(item)
+
+    return cleaned

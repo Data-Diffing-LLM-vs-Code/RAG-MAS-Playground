@@ -15,15 +15,76 @@ from rag.retrieval import HierarchicalRetriever
 
 PROMPT_TEMPLATE = """
 You are an expert XML mapping and data analysis assistant.
-You are currently analyzing a specific chunk from Source XML (File A).
-The initial retrieved chunks from Target XML (File B) are already provided below.
+You are analyzing a specific chunk from Source XML (File A) against the retrieved context from Target XML (File B).
 
 IMPORTANT RULES:
-1. Only call `retrieve_more_chunks_from_file_b` AT MOST ONCE if the matching parent element is completely missing from the initial context.
-2. If the matching parent element (e.g. <popular_shelves> or <book>) is already in the initial context but its child tags changed (e.g. <shelf> changed to <genre>), DO NOT call the retrieval tool—immediately output the diff.
-3. Return all differences required to transform XML File A into XML File B using the XmlDiffOutput tool.
-4. Use the exact integer N from 'Line N:' in the Source Chunk for the Line field.
-5. Never report unchanged lines or outer ancestor wrapper tags as Modified (if oldValue and newValue are identical, omit them completely).
+1. Return all line-by-line Modifications/Deletions/Additions required to transform XML File A into XML File B as valid JSON matching the provided schema.
+2. Use the exact integer N from 'Line N:' in the Source Chunk for the Line field.
+3. Never report unchanged lines or outer ancestor wrapper tags as Modified (if oldValue and newValue are identical, omit them completely).
+4. Even IF lines have been added/removed, still reference the original line number from file A. I.e. if a line is removed, subsequent line numbers should NOT be decremented.
+OUTPUT FORMAT:
+[
+    {
+        "line": int
+        "type": "Removed" | "Added" | "Modified"
+        "oldValue": str
+        "newValue": str
+    }
+]
+
+EXAMPLE:
+File A:
+<Voice>
+    <Details>
+        <authentication>true</authentication>
+        <pitch>10</pitch>
+        <method>book_show</method>
+    </Details>
+</Voice>
+
+
+File B:
+<Voice>
+    <Details>
+        <pitch unit="Kilohertz">10</pitch>
+        <method>book_show</method>
+        <gender>male</gender>
+    </Details>
+</Voice>
+
+DESIRED OUTPUT:
+[
+	{
+	"Line": 3,
+	"type": "Removed",
+	"oldValue": "<authentication>true</authentication>",
+	"newValue": "",
+	},
+	{
+	"Line": 4,
+	"type": "Modified",
+	"oldValue": "<pitch>10</pitch>",
+	"newValue": "<pitch unit="Kilohertz">10</pitch>",
+	},
+	{
+	"Line": 5,
+	"type": "Added",
+	"oldValue": "",
+	"newValue": "<gender>male</gender>",
+	}
+]
+"""
+
+RETRIEVAL_SYSTEM_PROMPT = """
+You check whether the initial retrieved chunks from Target XML (File B) already contain
+the matching parent element for the given Source XML (File A) chunk.
+
+RULES:
+1. If the matching parent element (e.g. <popular_shelves> or <book>) is already present
+   in the retrieved context—even if its child tags changed (e.g. <shelf> changed to <genre>)—reply
+   ONLY with the single word: SUFFICIENT
+2. Only if the matching parent element is completely missing from the initial context, call
+   `retrieve_more_chunks_from_file_b` ONCE with a concise query (parent tag name / XPath).
 """
 
 def main() -> None:
@@ -40,7 +101,7 @@ def main() -> None:
     pipeline = XMLRagPipeline(
         qdrant_client=qdrant_client,
         collection_name="xml_diff", # it would make sense to create a different collection for each encoder
-        chunker=AdaptiveChunker(max_chars=1000, chunk_overlap=200),  # or StructuralChunker()
+        chunker=AdaptiveChunker(max_chars=25000, chunk_overlap=1000),  # or StructuralChunker()
         encoder=BgeM3Encoder(),  # or JinaCodeEncoder() / Qwen3Encoder()
         retriever=HierarchicalRetriever(
             prefetch_limit=30,
@@ -62,11 +123,14 @@ def main() -> None:
         # ChatOllama can be used interchangeably with any other langchain llm api class
         llm = ChatOllama(
             model="hf.co/bartowski/google_gemma-4-26B-A4B-it-GGUF:Q4_K_M",
-            temperature=0.0,
-            reasoning=False, # kann man möglw. auch mit True testen?? aber es ladet dann halt glaube ich eeeeewig
-            num_ctx=64000,
-            num_predict=64000,
-            repeat_penalty=1.05,
+            temperature=0.15,
+            top_p=0.95,
+            top_k=64,
+            reasoning=False,
+            num_ctx=50000,
+            num_predict=20000,
+            repeat_penalty=1.15,
+            repeat_last_n=256,
         )
 
         diff_agent = XmlDiffAgent(
@@ -74,6 +138,7 @@ def main() -> None:
             llm=llm,
             doc_id="file_b",
             system_prompt=PROMPT_TEMPLATE,
+            retrieval_system_prompt=RETRIEVAL_SYSTEM_PROMPT,
         )
         diff_json = diff_agent.run(
             question="Instruction: Find all differences required to transform File A into File B.",
