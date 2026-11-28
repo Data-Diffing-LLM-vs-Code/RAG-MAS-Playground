@@ -1,0 +1,43 @@
+[
+  {
+    "line": 3,
+    "type": "Removed",
+    "oldValue": "<authentication>true</authentication>",
+    "newValue": ""
+  },
+  {
+    "line": 5,
+    "type": "Removed",
+    "oldValue": "<method>book_show</method>",
+    "newValue": ""
+  },
+  {
+    "line": 15,
+    "type": "Removed",
+    "oldValue": "<country_code>GB</country_code>",
+    "newValue": ""
+  }
+,
+  {
+    "line": 17,
+    "type": "Modified",
+    "oldValue": "<small_image_url>https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>",
+    "newValue": "<small_image_url alt=\"Image of a book cover\">https://images.gr-assets.com/books/1329189152s/18122.jpg</small_image_url>"
+  },
+  {
+    "line": 30,
+    "type": "Modified",
+    "oldValue": "<reviews_count type=\"integer\">287875</reviews_count>",
+    "newValue": "<reviews_count dataType=\"integer\">287875</reviews_count>"
+  },  {
+  "line": 35,
+  "type": "Modified",
+  "oldValue": "<original_publication_month type=\"integer\">10</original_publication_month>",
+  "newValue": "<original_publication_month kind=\"integer\">10</original_publication_month>"
+},  {
+  "line": 44,
+  "type": "Added",
+  "oldValue": "",
+  "newValue": "<average_rating type=\"float\">3.07</average_rating>"
+}
+]

@@ -22,7 +22,7 @@ class ChangeType(str, Enum):
 
 
 class XmlDiffItem(BaseModel):
-    Line: int = Field(description="Exact 1-based line number from File A")
+    line: int = Field(description="Exact 1-based line number from File A")
     type: ChangeType = Field(description="Type of change: Added, Removed, or Modified")
     oldValue: str = Field(description="Original XML line(s) in File A (empty if Added)")
     newValue: str = Field(description="Updated XML line(s) in File B (empty if Removed)")
