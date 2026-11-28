@@ -241,7 +241,7 @@ def clean_diffs(diffs: list[dict]) -> list[dict]:
             continue
 
         # Deduplicate across overlapping chunks
-        key = (int(item["Line"]), change_type, old_val, new_val)
+        key = (int(item["line"]), change_type, old_val, new_val)
         if key not in seen:
             seen.add(key)
             cleaned.append(item)
