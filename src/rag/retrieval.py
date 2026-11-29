@@ -5,10 +5,12 @@ import re
 from langchain_core.documents import Document
 from qdrant_client import QdrantClient, models
 
-from .embedding import BaseHybridEncoder
+from .config import RETRIEVAL_TOP_K
+from .embedding import BaseEncoder
 
 
 def _normalize_xpath(xpath: str) -> str:
+    """Strip positional indices like [1] so XPaths match across structural shifts."""
     return re.sub(r"\[\d+\]", "", xpath).strip()
 
 
@@ -25,26 +27,26 @@ def _build_doc_id_filter(doc_id: str | None) -> models.Filter | None:
     )
 
 
-def _build_hybrid_prefetches(
+def _query_qdrant(
+    client: QdrantClient,
+    collection_name: str,
     dense_vec: list[float],
     sparse_vec: models.SparseVector,
     limit: int,
     query_filter: models.Filter | None,
-) -> list[models.Prefetch]:
-    return [
-        models.Prefetch(
-            query=dense_vec,
-            using="dense",
-            limit=limit,
-            filter=query_filter,
-        ),
-        models.Prefetch(
-            query=sparse_vec,
-            using="sparse",
-            limit=limit,
-            filter=query_filter,
-        ),
-    ]
+):
+    """Run hybrid RRF search combining dense and sparse vectors."""
+    prefetch_limit = max(limit * 2, 30)
+    return client.query_points(
+        collection_name=collection_name,
+        prefetch=[
+            models.Prefetch(query=dense_vec, using="dense", limit=prefetch_limit, filter=query_filter),
+            models.Prefetch(query=sparse_vec, using="sparse", limit=prefetch_limit, filter=query_filter),
+        ],
+        query=models.FusionQuery(fusion=models.Fusion.RRF),
+        limit=limit,
+        with_payload=True,
+    )
 
 
 def _points_to_documents(points) -> list[Document]:
@@ -70,75 +72,70 @@ class BaseRetriever(ABC):
         query_doc: Document,
         client: QdrantClient,
         collection_name: str,
-        encoder: BaseHybridEncoder,
-        top_k: int = 10,
+        encoder: BaseEncoder,
+        top_k: int = RETRIEVAL_TOP_K,
         doc_id: str | None = None,
     ) -> list[Document]:
-        """Retrieve candidate XML chunks from Qdrant for a query document."""
+        """Retrieve up to top_k candidate XML chunks from Qdrant."""
 
 
 @dataclass
-class HybridRetriever(BaseRetriever):
-    """Dense + sparse RRF hybrid retriever without structural filtering/boosting."""
-
-    prefetch_limit: int = 30
+class VectorRetriever(BaseRetriever):
+    """Pure vector search without hierarchical metadata pre-filtering."""
 
     def retrieve(
         self,
         query_doc: Document,
         client: QdrantClient,
         collection_name: str,
-        encoder: BaseHybridEncoder,
-        top_k: int = 10,
+        encoder: BaseEncoder,
+        top_k: int = RETRIEVAL_TOP_K,
         doc_id: str | None = None,
     ) -> list[Document]:
         dense_vec, sparse_vec = encoder.encode_query(query_doc.page_content)
         doc_filter = _build_doc_id_filter(doc_id)
-
-        response = client.query_points(
-            collection_name=collection_name,
-            prefetch=_build_hybrid_prefetches(dense_vec, sparse_vec, self.prefetch_limit, doc_filter),
-            query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=top_k,
-            with_payload=True,
-        )
+        response = _query_qdrant(client, collection_name, dense_vec, sparse_vec, top_k, doc_filter)
         return _points_to_documents(response.points)
 
 
 @dataclass
 class HierarchicalRetriever(BaseRetriever):
-    """Hybrid RRF retriever with XML depth/parent filtering and structural score boosting."""
+    """Vector search pre-filtered by XML hierarchy metadata (parent, xpath, depth)."""
 
-    prefetch_limit: int = 30
-    depth_tolerance: int = 1
-    strict_parent: bool = False
-    depth_boost: float = 0.20
-    parent_boost: float = 0.25
-    xpath_boost: float = 0.15
+    filter_parent: bool = True
+    filter_xpath: bool = True
+    depth_tolerance: int | None = 1
 
-    def retrieve(
+    def _build_hierarchical_filter(
         self,
         query_doc: Document,
-        client: QdrantClient,
-        collection_name: str,
-        encoder: BaseHybridEncoder,
-        top_k: int = 10,
-        doc_id: str | None = None,
-    ) -> list[Document]:
-        dense_vec, sparse_vec = encoder.encode_query(query_doc.page_content)
-        doc_filter = _build_doc_id_filter(doc_id)
-
+        doc_filter: models.Filter | None,
+    ) -> models.Filter | None:
         meta = query_doc.metadata or {}
-        raw_depth = meta.get("depth")
-        target_depth = int(raw_depth) if raw_depth is not None else None
-        target_parent = meta.get("parent")
-        raw_xpath = meta.get("xpath")
-        normalized_xpath = _normalize_xpath(raw_xpath) if raw_xpath else None
+        must = list(doc_filter.must) if doc_filter else []
 
-        must_conditions = list(doc_filter.must) if doc_filter else []
+        parent = meta.get("parent")
+        if self.filter_parent and parent:
+            must.append(
+                models.FieldCondition(
+                    key="metadata.parent",
+                    match=models.MatchValue(value=parent),
+                )
+            )
 
-        if target_depth is not None:
-            must_conditions.append(
+        xpath = meta.get("xpath")
+        if self.filter_xpath and xpath:
+            must.append(
+                models.FieldCondition(
+                    key="metadata.xpath",
+                    match=models.MatchText(text=_normalize_xpath(xpath)),
+                )
+            )
+
+        depth = meta.get("depth")
+        if self.depth_tolerance is not None and depth is not None:
+            target_depth = int(depth)
+            must.append(
                 models.FieldCondition(
                     key="metadata.depth",
                     range=models.Range(
@@ -148,85 +145,23 @@ class HierarchicalRetriever(BaseRetriever):
                 )
             )
 
-        if self.strict_parent and target_parent:
-            must_conditions.append(
-                models.FieldCondition(
-                    key="metadata.parent",
-                    match=models.MatchValue(value=target_parent),
-                )
-            )
+        return models.Filter(must=must) if must else None
 
-        structural_filter = models.Filter(must=must_conditions) if must_conditions else None
+    def retrieve(
+        self,
+        query_doc: Document,
+        client: QdrantClient,
+        collection_name: str,
+        encoder: BaseEncoder,
+        top_k: int = RETRIEVAL_TOP_K,
+        doc_id: str | None = None,
+    ) -> list[Document]:
+        dense_vec, sparse_vec = encoder.encode_query(query_doc.page_content)
+        doc_filter = _build_doc_id_filter(doc_id)
+        hierarchical_filter = self._build_hierarchical_filter(query_doc, doc_filter)
 
-        score_terms: list = ["$score"]
-
-        if target_depth is not None and self.depth_boost > 0:
-            score_terms.append(
-                models.MultExpression(
-                    mult=[
-                        self.depth_boost,
-                        models.FieldCondition(
-                            key="metadata.depth",
-                            match=models.MatchValue(value=target_depth),
-                        ),
-                    ]
-                )
-            )
-
-        if target_parent and not self.strict_parent and self.parent_boost > 0:
-            score_terms.append(
-                models.MultExpression(
-                    mult=[
-                        self.parent_boost,
-                        models.FieldCondition(
-                            key="metadata.parent",
-                            match=models.MatchValue(value=target_parent),
-                        ),
-                    ]
-                )
-            )
-
-        if normalized_xpath and self.xpath_boost > 0:
-            score_terms.append(
-                models.MultExpression(
-                    mult=[
-                        self.xpath_boost,
-                        models.FieldCondition(
-                            key="metadata.xpath",
-                            match=models.MatchText(text=normalized_xpath),
-                        ),
-                    ]
-                )
-            )
-
-        def _run_query(active_filter: models.Filter | None):
-            hybrid_prefetches = _build_hybrid_prefetches(
-                dense_vec, sparse_vec, self.prefetch_limit, active_filter
-            )
-            if len(score_terms) > 1:
-                rrf_prefetch = models.Prefetch(
-                    prefetch=hybrid_prefetches,
-                    query=models.FusionQuery(fusion=models.Fusion.RRF),
-                    limit=self.prefetch_limit,
-                )
-                return client.query_points(
-                    collection_name=collection_name,
-                    prefetch=[rrf_prefetch],
-                    query=models.FormulaQuery(formula=models.SumExpression(sum=score_terms)),
-                    limit=top_k,
-                    with_payload=True,
-                )
-
-            return client.query_points(
-                collection_name=collection_name,
-                prefetch=hybrid_prefetches,
-                query=models.FusionQuery(fusion=models.Fusion.RRF),
-                limit=top_k,
-                with_payload=True,
-            )
-
-        response = _run_query(structural_filter)
-        if not response.points and structural_filter != doc_filter:
-            response = _run_query(doc_filter)
+        response = _query_qdrant(client, collection_name, dense_vec, sparse_vec, top_k, hierarchical_filter)
+        if not response.points and hierarchical_filter != doc_filter:
+            response = _query_qdrant(client, collection_name, dense_vec, sparse_vec, top_k, doc_filter)
 
         return _points_to_documents(response.points)

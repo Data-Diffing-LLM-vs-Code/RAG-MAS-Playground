@@ -27,10 +27,10 @@ def _to_dense_vectors(dense_arr) -> list[list[float]]:
     return [vec.tolist() if hasattr(vec, "tolist") else list(vec) for vec in dense_arr]
 
 
-class BaseHybridEncoder(ABC):
+class BaseEncoder(ABC):
     """Abstract base class for dense + sparse hybrid text encoders."""
 
-    sparse_idf: bool
+    sparse_idf: bool = False
 
     @property
     @abstractmethod
@@ -42,7 +42,7 @@ class BaseHybridEncoder(ABC):
         self,
         texts: list[str],
     ) -> tuple[list[list[float]], list[models.SparseVector]]:
-        """Encode a batch of document texts into (dense_vectors, sparse_vectors)."""
+        """Encode document texts into (dense_vectors, sparse_vectors)."""
 
     @abstractmethod
     def encode_query(
@@ -56,7 +56,7 @@ class BaseHybridEncoder(ABC):
         cleanup_vram()
 
 
-class BgeM3Encoder(BaseHybridEncoder):
+class BgeM3Encoder(BaseEncoder):
     """Hybrid dense + learned-lexical encoder backed by BAAI/bge-m3."""
 
     sparse_idf = False
@@ -122,7 +122,7 @@ class BgeM3Encoder(BaseHybridEncoder):
         cleanup_vram(model)
 
 
-class SentenceTransformerBm25Encoder(BaseHybridEncoder):
+class SentenceTransformerBm25Encoder(BaseEncoder):
     """Hybrid encoder pairing a SentenceTransformer dense model with FastEmbed BM25."""
 
     sparse_idf = True

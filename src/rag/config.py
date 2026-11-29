@@ -3,7 +3,8 @@ import gc
 import torch
 from qdrant_client import models
 
-RERANK_TOP_N = 5
+RETRIEVAL_TOP_K = 25
+RERANK_TOP_N = 3
 
 XML_PAYLOAD_INDEXES = (
     ("metadata.parent", models.PayloadSchemaType.KEYWORD),

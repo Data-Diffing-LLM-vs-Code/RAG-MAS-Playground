@@ -5,7 +5,7 @@ from langchain_core.documents import Document
 from qdrant_client import QdrantClient, models
 
 from .config import XML_PAYLOAD_INDEXES
-from .embedding import BaseHybridEncoder
+from .embedding import BaseEncoder
 
 
 def get_qdrant_client(location: str | None = None, api_key: str | None = None) -> QdrantClient:
@@ -17,7 +17,7 @@ def get_qdrant_client(location: str | None = None, api_key: str | None = None) -
 def create_qdrant_collection(
     client: QdrantClient,
     collection_name: str,
-    encoder: BaseHybridEncoder,
+    encoder: BaseEncoder,
     recreate: bool = False,
 ) -> bool:
     if client.collection_exists(collection_name):
@@ -98,7 +98,7 @@ def index_documents(
     documents: list[Document],
     client: QdrantClient,
     collection_name: str,
-    encoder: BaseHybridEncoder,
+    encoder: BaseEncoder,
     recreate: bool = False,
     skip_if_exists: bool = False,
     upsert_batch_size: int = 128,
@@ -127,4 +127,3 @@ def index_documents(
         batch = points[start : start + upsert_batch_size]
         client.upsert(collection_name=collection_name, points=batch)
     return len(points)
-

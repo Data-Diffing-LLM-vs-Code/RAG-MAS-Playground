@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rag"
 version = "0.1.0"
-description = "Modular Agentic RAG Pipeline for XML Data Diffing"
+description = "Modular Agentic RAG Pipeline and Multi-Agent Orchestration for XML Diffing"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

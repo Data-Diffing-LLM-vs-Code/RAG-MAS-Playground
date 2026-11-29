@@ -1,5 +1,8 @@
-# RAG-MAS-Playground lib
+# XML Diff RAG Library & Multi-Agent System
 
-A lightweight, modular RAG library and multi agent system library utilising LangChain and LangGraph.
+A modular LangChain + LangGraph + Qdrant library for diffing large XML files, split into two packages:
 
-A reference implementation can be seen in main.py
+- **`src/rag`**: Two-stage XML RAG pipeline
+- **`src/mas`**: Harness & Multi-Agent Orchestration
+
+For usage examples see either rag.main or mas.main
