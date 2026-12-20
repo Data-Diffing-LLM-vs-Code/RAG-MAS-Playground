@@ -42,6 +42,10 @@ def _format_close_tag(element) -> str:
 
 
 def _serialize_element(element) -> str:
+    # prevent lxml from serializing empty tags into self closing ones
+    for el in element.iter():
+        if el.text is None and len(el) == 0:
+            el.text = ""
     return etree.tostring(element, encoding="unicode", with_tail=False).strip()
 
 
