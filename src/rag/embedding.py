@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import threading
 
 import torch
 from FlagEmbedding import BGEM3FlagModel
@@ -72,6 +73,7 @@ class BgeM3Encoder(BaseEncoder):
         self.batch_size = batch_size
         self.max_length = max_length
         self._model: BGEM3FlagModel | None = None
+        self._lock = threading.Lock()
 
     @property
     def dim(self) -> int:
@@ -96,14 +98,15 @@ class BgeM3Encoder(BaseEncoder):
         if not texts:
             return [], []
 
-        embeddings = self._get_model().encode(
-            texts,
-            batch_size=self.batch_size,
-            max_length=self.max_length,
-            return_dense=True,
-            return_sparse=True,
-            return_colbert_vecs=False,
-        )
+        with self._lock:
+            embeddings = self._get_model().encode(
+                texts,
+                batch_size=self.batch_size,
+                max_length=self.max_length,
+                return_dense=True,
+                return_sparse=True,
+                return_colbert_vecs=False,
+            )
         return (
             _to_dense_vectors(embeddings["dense_vecs"]),
             [_to_sparse_vector(item) for item in embeddings["lexical_weights"]],
@@ -117,8 +120,9 @@ class BgeM3Encoder(BaseEncoder):
         return dense_vecs[0], sparse_vecs[0]
 
     def unload(self) -> None:
-        model = self._model
-        self._model = None
+        with self._lock:
+            model = self._model
+            self._model = None
         cleanup_vram(model)
 
 
@@ -149,6 +153,7 @@ class SentenceTransformerBm25Encoder(BaseEncoder):
 
         self._dense_model: SentenceTransformer | None = None
         self._sparse_model: SparseTextEmbedding | None = None
+        self._lock = threading.Lock()
 
     @property
     def dim(self) -> int:
@@ -182,13 +187,14 @@ class SentenceTransformerBm25Encoder(BaseEncoder):
         if not dense_texts:
             return [], []
 
-        dense_arr = self._get_dense_model().encode(
-            dense_texts,
-            normalize_embeddings=True,
-            batch_size=batch_size,
-            show_progress_bar=False,
-        )
-        sparse_items = list(self._get_sparse_model().embed(sparse_texts))
+        with self._lock:
+            dense_arr = self._get_dense_model().encode(
+                dense_texts,
+                normalize_embeddings=True,
+                batch_size=batch_size,
+                show_progress_bar=False,
+            )
+            sparse_items = list(self._get_sparse_model().embed(sparse_texts))
         return (
             _to_dense_vectors(dense_arr),
             [_to_sparse_vector(item) for item in sparse_items],
@@ -212,10 +218,11 @@ class SentenceTransformerBm25Encoder(BaseEncoder):
         return dense_vecs[0], sparse_vecs[0]
 
     def unload(self) -> None:
-        dense_model = self._dense_model
-        sparse_model = self._sparse_model
-        self._dense_model = None
-        self._sparse_model = None
+        with self._lock:
+            dense_model = self._dense_model
+            sparse_model = self._sparse_model
+            self._dense_model = None
+            self._sparse_model = None
         del sparse_model
         cleanup_vram(dense_model)
 

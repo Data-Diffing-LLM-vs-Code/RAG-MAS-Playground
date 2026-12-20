@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import threading
 
 import torch
 from langchain_core.documents import Document
@@ -25,6 +26,7 @@ class BaseReranker(ABC):
 
     def __init__(self, top_n: int = RERANK_TOP_N) -> None:
         self.top_n = int(top_n)
+        self._lock = threading.Lock()
 
     def _resolve_top_n(self, top_n: int | None) -> int:
         return self.top_n if top_n is None else int(top_n)
@@ -60,12 +62,9 @@ class BgeReranker(BaseReranker):
     def _get_model(self) -> CrossEncoder:
         if self._model is None:
             device = get_device()
-            dtype = get_preferred_dtype(device)
-            model_kwargs = {"dtype": dtype} if device.type != "cpu" else {}
             self._model = CrossEncoder(
                 self.model_name,
                 device=str(device),
-                model_kwargs=model_kwargs,
             )
         return self._model
 
@@ -81,11 +80,12 @@ class BgeReranker(BaseReranker):
 
         query_text = _as_query_text(query)
         pairs = [(query_text, cand.page_content) for cand in candidates]
-        scores = self._get_model().predict(
-            pairs,
-            batch_size=self.batch_size,
-            show_progress_bar=False,
-        )
+        with self._lock:
+            scores = self._get_model().predict(
+                pairs,
+                batch_size=self.batch_size,
+                show_progress_bar=False,
+            )
 
         scored_docs = [
             _with_rerank_score(cand, float(score))
@@ -95,8 +95,9 @@ class BgeReranker(BaseReranker):
         return scored_docs[:limit]
 
     def unload(self) -> None:
-        model = self._model
-        self._model = None
+        with self._lock:
+            model = self._model
+            self._model = None
         cleanup_vram(model)
 
 
@@ -152,38 +153,41 @@ class QwenReranker(BaseReranker):
             return []
 
         query_text = _as_query_text(query)
-        tokenizer, model, device = self._get_model()
-        no_id = tokenizer.convert_tokens_to_ids("no")
-        yes_id = tokenizer.convert_tokens_to_ids("yes")
         scored_docs = []
 
-        with torch.no_grad():
-            for cand in candidates:
-                prompt = (
-                    f"{self._PREFIX}<Instruct>: {self.instruction}\n"
-                    f"<Query>: {query_text}\n"
-                    f"<Document>: {cand.page_content}{self._SUFFIX}"
-                )
-                inputs = tokenizer(
-                    prompt,
-                    truncation=True,
-                    max_length=self.max_length,
-                    return_tensors="pt",
-                ).to(device)
+        with self._lock:
+            tokenizer, model, device = self._get_model()
+            no_id = tokenizer.convert_tokens_to_ids("no")
+            yes_id = tokenizer.convert_tokens_to_ids("yes")
 
-                logits = model(**inputs).logits[0, -1, [no_id, yes_id]]
-                score = torch.nn.functional.log_softmax(logits, dim=0)[1].exp().item()
-                scored_docs.append(_with_rerank_score(cand, score))
+            with torch.no_grad():
+                for cand in candidates:
+                    prompt = (
+                        f"{self._PREFIX}<Instruct>: {self.instruction}\n"
+                        f"<Query>: {query_text}\n"
+                        f"<Document>: {cand.page_content}{self._SUFFIX}"
+                    )
+                    inputs = tokenizer(
+                        prompt,
+                        truncation=True,
+                        max_length=self.max_length,
+                        return_tensors="pt",
+                    ).to(device)
+
+                    logits = model(**inputs).logits[0, -1, [no_id, yes_id]]
+                    score = torch.nn.functional.log_softmax(logits, dim=0)[1].exp().item()
+                    scored_docs.append(_with_rerank_score(cand, score))
 
         scored_docs.sort(key=lambda d: d.metadata["rerank_score"], reverse=True)
         return scored_docs[:limit]
 
     def unload(self) -> None:
-        model = self._model
-        tokenizer = self._tokenizer
-        self._model = None
-        self._tokenizer = None
-        self._device = None
+        with self._lock:
+            model = self._model
+            tokenizer = self._tokenizer
+            self._model = None
+            self._tokenizer = None
+            self._device = None
         del tokenizer
         cleanup_vram(model)
 
@@ -227,14 +231,14 @@ class JinaReranker(BaseReranker):
             return []
 
         query_text = _as_query_text(query)
-        model, _ = self._get_model()
-
-        with torch.no_grad():
-            ranked_items = model.rerank(
-                query=query_text,
-                documents=[cand.page_content for cand in candidates],
-                top_n=min(limit, len(candidates)),
-            )
+        with self._lock:
+            model, _ = self._get_model()
+            with torch.no_grad():
+                ranked_items = model.rerank(
+                    query=query_text,
+                    documents=[cand.page_content for cand in candidates],
+                    top_n=min(limit, len(candidates)),
+                )
 
         return [
             _with_rerank_score(candidates[int(item["index"])], float(item["relevance_score"]))
@@ -242,8 +246,9 @@ class JinaReranker(BaseReranker):
         ]
 
     def unload(self) -> None:
-        model = self._model
-        self._model = None
-        self._device = None
+        with self._lock:
+            model = self._model
+            self._model = None
+            self._device = None
         cleanup_vram(model)
 
