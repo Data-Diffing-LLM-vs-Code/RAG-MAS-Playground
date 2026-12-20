@@ -142,33 +142,22 @@ def verify_diff_against_files(
 def attach_line_numbers(chunk: Document, file_a_lines: list[str]) -> str:
     """Prefix every line in `chunk` with its 1-based File A line number (e.g. 'Line 42: <id>1</id>')."""
     meta = chunk.metadata or {}
-    start_idx = max(0, int(meta.get("start_line", 1)) - 1)
-    chunk_lines = chunk.page_content.splitlines()
-    wrappers = int(meta.get("depth", 0)) + (1 if meta.get("sub_chunk") is not None else 0)
-    if wrappers * 2 >= len(chunk_lines):
-        wrappers = 0
+    lines = chunk.page_content.splitlines()
+    prolog_n = int(meta.get("prolog_lines", 0))
+    open_lines: list[int] = list(meta.get("ancestor_open_lines", []))
 
-    def matches(idx: int, text: str) -> bool:
-        return 0 <= idx < len(file_a_lines) and file_a_lines[idx].strip() == text.strip()
+    numbered = [f"Line {i + 1}: {lines[i]}" for i in range(prolog_n)]
+    numbered.extend(f"Line {ln}: {lines[prolog_n + offset]}" for offset, ln in enumerate(open_lines))
 
-    wrapper_lines: list[int | None] = [None] * wrappers
-    cursor = min(start_idx, len(file_a_lines) - 1)
-    for i in range(wrappers - 1, -1, -1):
-        for idx in range(cursor, -1, -1):
-            if matches(idx, chunk_lines[i]):
-                wrapper_lines[i] = idx + 1
-                cursor = idx - 1
-                break
-
-    numbered = [f"Line {ln if ln is not None else '?'}: {chunk_lines[i]}" for i, ln in enumerate(wrapper_lines)]
-    body_cursor = start_idx + (1 if wrappers > 0 and wrapper_lines[-1] == start_idx + 1 else 0)
-    for line in chunk_lines[wrappers:]:
-        found = None
-        for idx in range(body_cursor, len(file_a_lines)):
-            if matches(idx, line):
-                found = idx + 1
-                body_cursor = idx + 1
-                break
+    cursor = max(0, int(meta.get("start_line", 1)) - 1)
+    for line in lines[prolog_n + len(open_lines) :]:
+        target = line.strip()
+        found = next(
+            (idx + 1 for idx in range(cursor, len(file_a_lines)) if file_a_lines[idx].strip() == target),
+            None,
+        )
+        if found is not None:
+            cursor = found
         numbered.append(f"Line {found if found is not None else '?'}: {line}")
 
     return "\n".join(numbered)

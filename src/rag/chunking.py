@@ -69,6 +69,7 @@ def _to_document(
     depth: int,
     doc_id: str | None,
     content: str,
+    ancestors: list | None = None,
     sub_chunk: int | None = None,
     start_line: int | None = None,
 ) -> Document:
@@ -79,6 +80,7 @@ def _to_document(
         "parent": etree.QName(parent).localname if parent is not None else "",
         "doc_id": doc_id,
         "start_line": start_line or element.sourceline or 1,
+        "ancestor_open_lines": [anc.sourceline or 1 for anc in (ancestors or [])],
     }
     if sub_chunk is not None:
         metadata["sub_chunk"] = sub_chunk
@@ -125,7 +127,7 @@ def _structural_walk(
         or (sibling_tag_counts is not None and _is_cohesive_repeating_record(node, sibling_tag_counts))
     ):
         content = _wrap_with_ancestors(_serialize_element(node), ancestors)
-        return [_to_document(node, tree, depth, doc_id, content=content)]
+        return [_to_document(node, tree, depth, doc_id, content=content, ancestors=ancestors)]
 
     child_ancestors = [*ancestors, node]
     child_tag_counts = Counter(child.tag for child in children)
@@ -146,6 +148,7 @@ def _structural_walk(
                 depth,
                 doc_id,
                 content=wrapped,
+                ancestors=child_ancestors,
                 sub_chunk=sub_idx,
                 start_line=group_start_line,
             )
@@ -222,6 +225,7 @@ def _split_text_for_node(
                 depth,
                 doc_id,
                 content=content,
+                ancestors=ancestors if wrap_ancestors else [],
                 sub_chunk=sub_idx_start + idx,
             )
         )
@@ -240,7 +244,7 @@ def _chunk_element_adaptive(
     serialized = _serialize_element(node)
     wrapped_whole = _wrap_with_ancestors(serialized, ancestors)
     if len(wrapped_whole) <= max_chars:
-        return [_to_document(node, tree, depth, doc_id, content=wrapped_whole)]
+        return [_to_document(node, tree, depth, doc_id, content=wrapped_whole, ancestors=ancestors)]
 
     children = _element_children(node)
     if not children:
@@ -291,6 +295,7 @@ def _chunk_element_adaptive(
                 depth,
                 doc_id,
                 content=wrapped,
+                ancestors=child_ancestors,
                 sub_chunk=sub_idx,
                 start_line=group_start_line,
             )
@@ -376,6 +381,17 @@ class BaseChunker(ABC):
         """Split an XML document into LangChain Documents with structural metadata."""
 
 
+def _prepend_prolog(docs: list[Document], xml_string: str, root) -> list[Document]:
+    """Prepend the XML declaration / prolog lines before the root element to the first chunk."""
+    if not docs or not root.sourceline or root.sourceline <= 1:
+        return docs
+    prolog_lines = [line for line in xml_string.splitlines()[: root.sourceline - 1] if line.strip()]
+    if prolog_lines:
+        docs[0].page_content = "\n".join([*prolog_lines, docs[0].page_content])
+        docs[0].metadata["prolog_lines"] = len(prolog_lines)
+    return docs
+
+
 @dataclass
 class StructuralChunker(BaseChunker):
     """Chunk XML along cohesive structural boundaries with ancestor wrappers."""
@@ -383,7 +399,8 @@ class StructuralChunker(BaseChunker):
     def chunk(self, xml_string: str, doc_id: str | None = None) -> list[Document]:
         root = etree.fromstring(xml_string.encode("utf-8"))
         tree = root.getroottree()
-        return _structural_walk(root, tree, ancestors=[], doc_id=doc_id)
+        docs = _structural_walk(root, tree, ancestors=[], doc_id=doc_id)
+        return _prepend_prolog(docs, xml_string, root)
 
 
 @dataclass
@@ -402,7 +419,7 @@ class AdaptiveChunker(BaseChunker):
     def chunk(self, xml_string: str, doc_id: str | None = None) -> list[Document]:
         root = etree.fromstring(xml_string.encode("utf-8"))
         tree = root.getroottree()
-        return _chunk_element_adaptive(
+        docs = _chunk_element_adaptive(
             root,
             tree,
             ancestors=[],
@@ -410,4 +427,5 @@ class AdaptiveChunker(BaseChunker):
             chunk_overlap=self.chunk_overlap,
             doc_id=doc_id,
         )
+        return _prepend_prolog(docs, xml_string, root)
 
